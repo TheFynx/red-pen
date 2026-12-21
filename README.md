@@ -22,7 +22,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 | Sentence rules | 20-word max procedural, 25-word max descriptive |
 | Voice and tone | No hype, no minimizing, no promises |
 | Grammar | No contractions, active voice, limited modals (can/will/must) |
-| Banned patterns | 13 AI and slop fingerprints to avoid |
+| Banned patterns | 14 AI and slop fingerprints to avoid |
 | Word choice | 160+ word and phrase swaps from verbose to plain |
 | Code and commands | How to present code blocks, placeholders, destructive commands |
 | Examples | Labeling, input/output pairing, legends, method/function reference pattern |
@@ -32,7 +32,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 | Tickets | Story, bug, task, spike, true and bucket epics, acceptance criteria, ticket lint |
 | Onboard | `/red-pen onboard` records the tracker, ticket style, and lint defaults |
 | Lint check | Go linter sweep, plus the manual self-check as the delivery gate |
-| Self-check | 14-item checklist to run before delivery |
+| Self-check | 10 items for all writing, plus 5 for documentation |
 
 ## Use as a Claude skill
 
@@ -42,7 +42,7 @@ The skill triggers on chat replies, emails, Slack messages, and any documentatio
 
 ## Use as a human reference
 
-Read `SKILL.md` as a style guide. The `references/` files cover commands, templates, tickets, document structure, diagrams, and personal voice. Use `references/word-swaps.md` as a lookup table when editing.
+Read `SKILL.md` as a style guide. The `references/` files cover edit mode, documentation rules, linting, commands, templates, tickets, document structure, diagrams, and personal voice. Use `references/word-swaps.md` as a lookup table when editing.
 
 `SKILL.md` holds only the rules that apply to all writing, so it stays short when an assistant loads it. The assistant reads a reference file only when the task needs it.
 
@@ -104,9 +104,12 @@ To skip text that keeps a flagged word for a good reason, put `<!-- red-pen-igno
 ## Files
 
 ```
-SKILL.md                      # Core rules, lint, and self-check (loads every time)
+SKILL.md                      # Core rules and self-check (loads every time)
 INSTALL.md                    # Install paths and steps for each agent
 AGENTS.md                     # Build, test, and self-lint entry points for agents
+references/editing.md         # Guardrails for rewriting existing docs
+references/documentation.md   # Commands, formatting, and self-check for docs
+references/lint.md            # How to run and read the linter
 references/commands.md        # /red-pen commands, sources, comment safety rules
 references/personal-voice.md  # Keep-my-voice rules for profiles and bios
 references/doc-structure.md   # Reader's path, page scope, examples, method references

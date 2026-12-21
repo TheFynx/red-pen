@@ -47,9 +47,9 @@ cd red-pen
 Copy the two pieces. Personal scope for Claude Code, for example:
 
 ```bash
-mkdir -p ~/.claude/skills/red-pen
+mkdir -p ~/.claude/skills/red-pen/references
 cp SKILL.md ~/.claude/skills/red-pen/
-cp -r references ~/.claude/skills/red-pen/references
+cp -R references/. ~/.claude/skills/red-pen/references/
 ```
 
 For another agent, run the same three commands against the target path in the table. Keep the folder name `red-pen`. Copilot in VS Code requires the directory name to match the `name` field in `SKILL.md`.
@@ -57,9 +57,9 @@ For another agent, run the same three commands against the target path in the ta
 Project scope, shared with the team:
 
 ```bash
-mkdir -p .claude/skills/red-pen
+mkdir -p .claude/skills/red-pen/references
 cp SKILL.md .claude/skills/red-pen/
-cp -r references .claude/skills/red-pen/references
+cp -R references/. .claude/skills/red-pen/references/
 ```
 
 Commit the folder, so everyone who clones the repo gets it.
@@ -98,7 +98,7 @@ Load the red-pen skill with the skill tool (id red-pen), then apply it to this t
 
 Claude Code needs no command file. The skill registers `/red-pen` on its own.
 
-`/red-pen onboard` sets up a repo's team defaults without reading the reference files. See [Onboard](../references/commands.md#red-pen-onboard).
+`/red-pen onboard` sets up a repo's team defaults without reading the reference files. See [Onboard](references/commands.md#red-pen-onboard).
 
 ## Agents without skill support
 
@@ -126,11 +126,11 @@ go install github.com/TheFynx/red-pen/cmd/red-pen-lint@latest
 red-pen-lint README.md docs/*.md
 ```
 
-Exit 1 means the linter found violations to review. Word-swap suggestions print as findings and do not fail the run. The linter is a guide, not a measuring stick or an absolute rule. After you review the hits, run the self-check in `SKILL.md`. See [Lint check](SKILL.md#lint-check) for the full behavior.
+Exit 1 means the linter found violations to review. Word-swap suggestions print as findings and do not fail the run. The linter is a guide, not a measuring stick or an absolute rule. After you review the hits, run the self-check in `SKILL.md`. See [Lint check](references/lint.md) for the full behavior.
 
 ## Update and remove
 
-The installed skill is a copy. After editing the source repo, run the copy commands again.
+The installed skill is a copy. After editing the source repo, run the copy commands again. If an older install has a `references/references/` folder, delete that inner folder.
 
 - OpenCode and Claude Code watch the skill folder. The running session picks up the change without a restart.
 - Other agents pick up the change in the next session.

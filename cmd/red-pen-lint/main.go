@@ -244,7 +244,7 @@ func buildWordRules() []wordRule {
 	return rules
 }
 
-// Rules the personal voice leaves to the author. See "Personal voice" in SKILL.md.
+// Rules the personal voice leaves to the author. See references/personal-voice.md.
 var personalVoiceRelaxed = map[string]bool{
 	"contraction":     true,
 	"banned-modal":    true,
@@ -683,7 +683,7 @@ func isTableSeparator(line string) bool {
 }
 
 // The definition-pattern check skips notice blockquotes and bold list labels.
-// Both are sanctioned forms. See Editing guardrails and Formatting in SKILL.md.
+// Both are sanctioned forms. See references/editing.md and references/documentation.md.
 func isLabelShape(trimmed string) bool {
 	return strings.HasPrefix(trimmed, ">") ||
 		bulletItem.MatchString(trimmed) ||

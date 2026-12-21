@@ -4,7 +4,7 @@ When you find a word in the left column, replace it with the word in the right c
 
 A swap must never change the meaning. Words that are precise technical terms are listed separately under [Technical terms](#technical-terms). Keep those when they name the technical thing.
 
-The same logic applies outside that table. Keep a flagged word when it has a technical use in context, for example `optimize` for compiler, SQL, or algorithm optimization. The linter reports swaps as findings, not violations, so a kept word does not fail the run. To drop a false positive from the report, add an ignore directive above the offending line (see [Ignore a line or region](../SKILL.md#ignore-a-line-or-region)).
+The same logic applies outside that table. Keep a flagged word when it has a technical use in context, for example `optimize` for compiler, SQL, or algorithm optimization. The linter reports swaps as findings, not violations, so a kept word does not fail the run. To drop a false positive from the report, add an ignore directive above the offending line (see [Ignore a line or region](lint.md#ignore-a-line-or-region)).
 
 ## Verbs
 
