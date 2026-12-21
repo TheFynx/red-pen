@@ -4,7 +4,7 @@ Part of the red-pen skill. The core rules in `SKILL.md` apply here too.
 
 When invoked with arguments, red-pen applies Edit mode to the target. The target can be repo files, an attached file, a link to a platform doc, or a connected service.
 
-**The default is always preview.** Red-pen never writes, commits, or pushes back unless the user passes `--fix`. Preview generates a side-by-side comparison showing the original and the cleaned version.
+**The default is always preview.** Red-pen never writes or pushes back unless the user passes `--fix`. It never commits unless the user passes `--commit` or tells it to commit. Preview generates a side-by-side comparison showing the original and the cleaned version.
 
 ## No arguments
 
@@ -180,7 +180,9 @@ Use the `pdf` skill for PDF generation and the `docx` skill for Word output.
 
 ## Commit scope
 
-`--fix --commit` commits only the files red-pen changed in this run. The user's other staged work stays staged and out of the commit.
+Commit only when the user gives the command: `--fix --commit`, or a plain request to commit. `--fix` alone never commits.
+
+The commit holds only the files red-pen changed in this run. The user's other staged work stays staged and out of the commit.
 
 1. Before any edit, run `git status --porcelain` and note the files that already have changes.
 2. If a target file already has changes, ask the user before editing it. Otherwise the commit includes their work too.
