@@ -46,7 +46,7 @@ Read `SKILL.md` as a style guide. The `references/` files cover commands, templa
 
 ## Linter
 
-A Go linter that checks files against the red-pen rules. No external dependencies.
+A Go linter that checks files against the red-pen rules. It is a guide, not a measuring stick or an absolute rule. Read each hit and decide. No external dependencies.
 
 Install:
 

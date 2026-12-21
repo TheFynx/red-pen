@@ -36,7 +36,7 @@ Test every ticket before you post it:
 | A data table with one row that matters | One sentence with the number. |
 | Paragraphs that argue for the ticket | One line of impact. |
 | Rationale inside every criterion | The criterion only. Put the reason in Problem once. |
-| `TBD`, `[option A / option B]`, "fill in later" | The real value, or delete the line. |
+| `TBD`, `[option A / option B]`, "fill in later" | The real value. If it is not decided, say so under an Open questions heading. |
 | Hedging such as "it seems like" or "possibly related" | State what you know and what you do not know. |
 
 ## Acceptance criteria

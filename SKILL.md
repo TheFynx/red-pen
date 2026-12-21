@@ -129,7 +129,7 @@ Borrowed from DigitalOcean Product Docs voice standards.
 - No contractions. Write "do not", "cannot", "it is." This keeps text translation-friendly and unambiguous for non-native English readers.
 - Keep articles and "that." Write complete grammar, not telegraph style.
 <!-- red-pen-ignore-next-line -->
-- Modals: use can, will, must. Do not use should, would, may, might, could. A required "should" becomes "must." An optional one gets deleted.
+- Modals: use can, will, must. Do not use should, would, may, might, could. A required "should" becomes "must." A recommendation becomes "I recommend" or "we recommend." A choice becomes "optional." If something is uncertain or undecided, say so in plain words.
 - Condition before action, with a comma: "If the build fails, check the log."
 
 ## Banned patterns
@@ -145,7 +145,7 @@ These are AI writing fingerprints. Do not use them.
 - No compulsive summaries. No "In summary," "Overall," "In conclusion," "To sum up." If the doc is clear, the reader does not need a recap.
 - No formulaic transitions. Do not use "Moreover," "Furthermore," "Additionally," "It is worth noting," "It is important to note." Start the sentence with the fact.
 - No hedging. Do not write "This can potentially help" when you mean "This helps."
-- No vague attribution. "Studies show" or "experts say" with no named source is filler. Name the source or delete the claim.
+- No vague attribution. "Studies show" or "experts say" with no named source is filler. Name the source. If you cannot find one, keep the claim, flag it as unsourced, and let the user decide.
 - No bolded-term-colon-definition pattern. "**Idempotent:** A property where..." is a ChatGPT signature. Use a table, a bullet list, or work the definition into the sentence.
 - No decorative bold. Bold is for UI labels, commands the reader must type, warnings, and shortlist lines in checklists (see the Checklist / Procedure template in `references/templates.md`). Not for emphasis.
 - No emoji as structural elements. No emoji bullets, no emoji headers, no emoji section markers.
@@ -200,7 +200,7 @@ Before editing existing comments, read the "Never touch these comments" table in
 
 ## Lint check
 
-The linter is a quick sweep, not the verdict. It catches the mechanical patterns fast, so you do not have to eyeball them. It does not judge the writing. Delivering clean prose is still your job. Use the first option that works:
+The linter is a guide. It is not a measuring stick or an absolute rule. It catches the mechanical patterns fast, so you do not have to eyeball them. It does not judge the writing. Delivering clean prose is still your job. Use the first option that works:
 
 1. If `red-pen-lint` is on the PATH, run `red-pen-lint <file>`.
 2. If Go is installed, run `go run github.com/TheFynx/red-pen/cmd/red-pen-lint@latest <file>`. The first run needs network access to download the module.
@@ -230,7 +230,14 @@ Sentence length uses 20 words for numbered list items, because those are steps. 
 
 It skips YAML frontmatter, fenced code blocks (backticks or tildes), indented code blocks, inline code, HTML blocks, HTML tags, and HTML comments.
 
-Exit code 0 means no mechanical violations. Exit code 1 means violations. Neither means the writing is good or bad. Fix the violations, decide each finding, then run the self-check. The self-check is the delivery gate.
+Exit code 0 means no mechanical violations. Exit code 1 means violations. Neither means the writing is good or bad. Read each hit and decide:
+
+- The hit is right: fix the text.
+<!-- red-pen-ignore-next-line -->
+- The hit is wrong, such as "May" the month: keep the text.
+- The fix loses a relevant fact or changes the meaning: keep the text and tell the user.
+
+Never change the meaning to get a clean run. Then run the self-check. The self-check is the delivery gate.
 
 **What the linter cannot see.** Do not rely on it alone. It cannot catch:
 
@@ -271,7 +278,7 @@ This is the delivery gate. Run the lint check first if you can. Then run this on
 2. Search for em dashes. Remove all of them.
 3. Search for words in `references/word-swaps.md`. Replace any hits, unless the word names the technical thing. Examples: a "Technical terms" entry, compiler or SQL optimization, a product name.
 <!-- red-pen-ignore-start -->
-4. Search for "should", "may", "might", "could", "would." Replace or delete.
+4. Search for "should", "may", "might", "could", "would." Replace each one and keep its meaning: required, recommended, optional, or uncertain.
 5. Search for bold text. Is each instance a UI label, a command, a warning, or a checklist shortlist line? If not, remove the bold.
 6. Search for "just", "simply", "easily", "straightforward." Delete them.
 7. Search for "Overall", "In summary", "In conclusion", "It is worth noting", "It is important to note." Delete the sentence or rewrite it as a fact.

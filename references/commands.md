@@ -174,9 +174,21 @@ Use the `pdf` skill for PDF generation and the `docx` skill for Word output.
 4. Generate side-by-side comparison (default) or apply rewrites (`--fix`).
 5. For `--fix` on repo files: stage changed files with `git add <file>`.
 6. For `--fix` on platform docs: get approval, then push changes back via connector. See [Platform writes](#platform-writes).
-7. For `--fix --commit` on repo files: commit all staged changes.
+7. For `--fix --commit` on repo files: commit only the files red-pen changed. See [Commit scope](#commit-scope).
 8. For `--fix --format <format>`: export to the requested format.
 9. Report results: source, violations found, files changed (if `--fix`).
+
+## Commit scope
+
+`--fix --commit` commits only the files red-pen changed in this run. The user's other staged work stays staged and out of the commit.
+
+1. Before any edit, run `git status --porcelain` and note the files that already have changes.
+2. If a target file already has changes, ask the user before editing it. Otherwise the commit includes their work too.
+3. Name each file in the commit, so git ignores everything else that is staged:
+
+   ```bash
+   git commit -m "red-pen: clean docs" -m "Files: README.md, docs/setup.md" -- README.md docs/setup.md
+   ```
 
 ## Scan limits
 

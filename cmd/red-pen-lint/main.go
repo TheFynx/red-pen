@@ -17,7 +17,7 @@ type violation struct {
 	Rule     string
 	Match    string
 	Message  string
-	Severity string // "violation" (must fix) or "finding" (suggestion)
+	Severity string // "violation" (fails the run) or "finding" (suggestion)
 }
 
 func wordPattern(word string) *regexp.Regexp {
@@ -316,7 +316,7 @@ func main() {
 
 	switch {
 	case len(violations) > 0:
-		fmt.Printf("\n%d violation(s) found.\n", len(violations))
+		fmt.Printf("\n%d violation(s) to review. The linter is a guide. Do not change the meaning to get a clean run.\n", len(violations))
 		os.Exit(1)
 	case len(findings) > 0:
 		fmt.Printf("\nNo violations. %d finding(s) to review.\n", len(findings))

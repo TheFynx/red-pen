@@ -36,4 +36,4 @@ Every Markdown file in this repo passes the linter. The script `scripts/self-lin
 
 The `examples/before-*` files are intentional slop. The script skips them. The profile example is a personal-voice sample, and the script lints it with `--voice personal`.
 
-Fix every violation. Findings are suggestions. Decide each one, then move on.
+The linter is a guide, not a measuring stick or an absolute rule. Read each hit and decide. Never cut a relevant fact or change the meaning to get a clean run. CI still fails on violations, so mark a false positive with an ignore directive.

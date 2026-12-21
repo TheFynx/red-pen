@@ -313,7 +313,7 @@ func placeholders(text []string) []violation {
 				Line:     i + 1,
 				Rule:     "ticket-placeholder",
 				Match:    m,
-				Message:  fmt.Sprintf("Template placeholder \"%s\" left in. Replace it with the real value or delete the line.", m),
+				Message:  fmt.Sprintf("Template placeholder \"%s\" left in. Replace it with the real value, or say what is not decided.", m),
 				Severity: "violation",
 			})
 		}

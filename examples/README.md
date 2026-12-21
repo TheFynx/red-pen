@@ -66,7 +66,7 @@ Two starting points for a repo's red-pen setup, no questions needed:
 <!-- red-pen-ignore-start -->
 - Sentences split at the 20/25-word limit
 - Semicolons replaced with periods
-- "Should", "may", "might", "could" replaced with "can", "will", "must" or deleted
+- "Should", "may", "might", "could" replaced with "can", "will", "must", or words that keep the meaning, such as "optional"
 - Em dashes replaced with commas, periods, or named conjunctions
 - "Simply", "just", "easily" deleted
 - Filler transitions ("It is worth noting", "It is important to note") deleted
