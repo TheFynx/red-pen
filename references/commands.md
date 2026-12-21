@@ -54,7 +54,7 @@ Also exclude every folder on the `Doc paths to skip` line of the Red pen section
 
 **With `--fix`.** Apply the rewrites.
 
-- Repo files: rewrite in place, stage with `git add`.
+- Repo files: rewrite in place. Leave the changes unstaged.
 - Platform docs (Notion, Confluence, Google Docs, tickets): show the preview, wait for the user to approve it, then push the cleaned version back. See [Platform writes](#platform-writes).
 - Attached files: generate and deliver the cleaned file.
 
@@ -177,7 +177,7 @@ Use the `pdf` skill for PDF generation and the `docx` skill for Word output.
 2. For repo files: glob for matching files.
 3. Run the linter on the text. See [Lint check](lint.md). The lint is a quick sweep only. Always finish with the self-check before delivering.
 4. Generate side-by-side comparison (default) or apply rewrites (`--fix`).
-5. For `--fix` on repo files: stage changed files with `git add <file>`.
+5. For `--fix` on repo files: leave the changes unstaged, so the user's staged work stays as it was.
 6. For `--fix` on platform docs: get approval, then push changes back via connector. See [Platform writes](#platform-writes).
 7. For `--fix --commit` on repo files: commit only the files red-pen changed. See [Commit scope](#commit-scope).
 8. For `--fix --format <format>`: export to the requested format.
@@ -196,6 +196,8 @@ The commit holds only the files red-pen changed in this run. The user's other st
    ```bash
    git commit -m "red-pen: clean docs" -m "Files: README.md, docs/setup.md" -- README.md docs/setup.md
    ```
+
+   If git does not track one of those files yet, run `git add <file>` on it first.
 
 ## Scan limits
 

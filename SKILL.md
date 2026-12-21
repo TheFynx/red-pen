@@ -25,7 +25,8 @@ These rules win over every other rule in this skill.
 A gitignored file, such as `.local/plan.md`, exists only on the user's machine. Nobody else can open it.
 
 - Never link to it, cite it, or name it as a source in anything other people read. That includes docs, code comments, commit messages, PRs, tickets, and messages.
-- Before you name a repo file, run `git ls-files <path>`. If it prints nothing, the file is not in the repo.
+- Before you name a repo file, run `git check-ignore <path>`. If it prints the path, the file is ignored, so leave it out.
+- Then run `git ls-files <path>`. If it prints nothing, the file is not in the repo yet. Name it only if it is part of the same change, and make sure it gets committed.
 - If readers need the information, write it where they can read it. Ask the user before you publish content from a local file.
 - In a chat reply to the user, you can name a local file. Say that it is local only.
 
@@ -148,7 +149,7 @@ These are AI writing fingerprints. Do not use them.
 - No hedging. Do not write "This can potentially help" when you mean "This helps."
 - No vague attribution. "Studies show" or "experts say" with no named source is filler. Name the source. If you cannot find one, keep the claim, flag it as unsourced, and let the user decide.
 - No bolded-term-colon-definition pattern. "**Idempotent:** A property where..." is a ChatGPT signature. Use a table, a bullet list, or work the definition into the sentence.
-- No decorative bold. Bold is for UI labels, commands the reader must type, warnings, short labels that open a paragraph or list item, and shortlist lines in checklists (see the Checklist / Procedure template in `references/templates.md`). Not for emphasis.
+- No decorative bold. Bold is for UI labels, commands the reader must type, warnings, and short labels that open a paragraph or list item. It also marks shortlist lines in checklists. See the Checklist / Procedure template in `references/templates.md`. Do not use bold for emphasis.
 - No emoji as structural elements. No emoji bullets, no emoji headers, no emoji section markers.
 - No section citations ("§4", "§ 4.2", "see section 4", "per section 2(b)"). Name the heading: "see Grammar", not coordinate lookup.
 - No inflated symbolism. "Serves as a testament to" means nothing. State the fact.
@@ -205,6 +206,8 @@ A ticket is for the person who does the work. It answers what changes, why, and 
 
 This is the delivery gate. Run it on every piece of writing. For a file, run the linter first if you can. See `references/lint.md`. The linter is a guide, not a measuring stick or an absolute rule. A clean run does not replace this check.
 
+For messages and personal writing, the Messages and Personal voice rules win over these steps. Keep the user's tone.
+
 1. Read the first line. Is it the main point? If not, move the main point up.
 2. Find your three longest sentences. Are any over 20 words (procedural) or 25 words (descriptive)? Split them.
 3. Search for em dashes. Remove all of them.
@@ -217,7 +220,7 @@ This is the delivery gate. Run it on every piece of writing. For a file, run the
 <!-- red-pen-ignore-end -->
 9. Read the first sentence of each section. Does it state a fact or an action? If it restates the heading, delete it.
 10. Read the last sentence of each section. Is it a summary of what the section already said? Delete it.
-11. Check every file you name. Can the reader open it? If it is gitignored or not committed, remove the reference.
+11. Check every file you name for other readers. If it is gitignored, or not part of the repo or this change, remove the reference. In a chat reply to the user, label it as local only.
 
 For documentation, also run the self-check in `references/documentation.md`.
 
