@@ -106,8 +106,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # The repo eats its own food: every Markdown doc in the tree must pass the
-  # linter this repo ships. The same check runs in the pre-commit hook.
+  # The repo eats its own food: this repo's linter reports on its Markdown docs.
+  # Hits do not block. The same check runs in the pre-commit hook.
   docs-lint:
     runs-on: ubuntu-latest
     steps:

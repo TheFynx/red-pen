@@ -28,7 +28,7 @@ Keep the local hooks and CI equal in strength. A gate that exists on only one si
 
 ## Documentation style
 
-Every Markdown file in this repo passes the linter. The script `scripts/self-lint.sh` builds the linter and runs it over the whole documentation set. Run it before finishing a doc change:
+The script `scripts/self-lint.sh` builds the linter and runs it over the whole documentation set. Run it before finishing a doc change:
 
 ```bash
 ./scripts/self-lint.sh
@@ -36,4 +36,4 @@ Every Markdown file in this repo passes the linter. The script `scripts/self-lin
 
 The `examples/before-*` files are intentional slop. The script skips them. The profile example is a personal-voice sample, and the script lints it with `--voice personal`.
 
-The linter is a guide, not a measuring stick or an absolute rule. Read each hit and decide. Never cut a relevant fact or change the meaning to get a clean run. CI still fails on violations, so mark a false positive with an ignore directive.
+The linter is a guide, not a measuring stick or an absolute rule. Read each hit and decide. Never cut a relevant fact or change the meaning to get a clean run. The hooks and CI report hits and do not block on them. To drop a false positive from the report, add an ignore directive.
