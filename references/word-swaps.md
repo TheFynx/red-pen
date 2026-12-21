@@ -62,10 +62,8 @@ The same logic applies outside that table. Keep a flagged word when it has a tec
 | workflow (when vague) | steps, process |
 | mechanism | way, method |
 | artifact (non-technical) | file, output, result |
-| deliverable | output, result |
 | prerequisite | requirement, what you need first |
 | best practice | recommendation |
-| use case | example, situation |
 | end user | user, reader |
 | stakeholder | (name the person or role) |
 | bandwidth (non-network) | time, capacity |

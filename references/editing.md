@@ -9,9 +9,9 @@ These apply whenever you rewrite or restructure existing documentation. They are
 **Never silently delete sections.** Red-pen rewrites words. It does not delete content the author chose to include. Some sections belong somewhere else: a roadmap in a README, a changelog in a getting-started guide, or a style guide in a troubleshooting page. To move one:
 
 1. Identify the section and where it belongs (a separate file, a wiki page, a project board).
-2. Draft the new location. Create the file or describe where it goes.
-3. Replace the original section with a one-line reference linking to the new location.
-4. Present the plan to the user before applying it.
+2. Present the plan to the user and wait for a yes. Do not change any file before that.
+3. Create the file at the new location, or describe where the section goes.
+4. Replace the original section with a one-line reference linking to the new location.
 
 Do not delete a section and say nothing. Do not replace content with a shorter summary unless the user approves. The reader who relied on that section will notice it is gone.
 

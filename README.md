@@ -28,7 +28,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 | Examples | Labeling, input/output pairing, legends, method/function reference pattern |
 | Diagrams | Mermaid rules, platform support, declaration order, type guidance |
 | Formatting | Headings, lists, tables, whitespace |
-| Templates | README, How-To, Reference/API, Checklist/Procedure, Changelog |
+| Templates | README, How-To, API endpoint, Checklist/Procedure, Changelog |
 | Tickets | Story, bug, task, spike, true and bucket epics, acceptance criteria, ticket lint |
 | Onboard | `/red-pen onboard` records the tracker, ticket style, and lint defaults |
 | Lint check | Go linter sweep, plus the manual self-check as the delivery gate |
@@ -113,7 +113,7 @@ references/lint.md            # How to run and read the linter
 references/commands.md        # /red-pen commands, sources, comment safety rules
 references/personal-voice.md  # Keep-my-voice rules for profiles and bios
 references/doc-structure.md   # Reader's path, page scope, examples, method references
-references/templates.md       # README, how-to, reference, checklist, changelog templates
+references/templates.md       # README, how-to, API endpoint, checklist, changelog templates
 references/tickets.md         # Story, bug, task, spike, and epic templates and rules
 references/diagrams.md        # Mermaid rules and diagram guidance
 references/word-swaps.md      # Word and phrase replacement tables

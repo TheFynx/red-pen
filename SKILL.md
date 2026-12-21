@@ -139,7 +139,7 @@ These are AI writing fingerprints. Do not use them.
 - No hedging. Do not write "This can potentially help" when you mean "This helps."
 - No vague attribution. "Studies show" or "experts say" with no named source is filler. Name the source. If you cannot find one, keep the claim, flag it as unsourced, and let the user decide.
 - No bolded-term-colon-definition pattern. "**Idempotent:** A property where..." is a ChatGPT signature. Use a table, a bullet list, or work the definition into the sentence.
-- No decorative bold. Bold is for UI labels, commands the reader must type, warnings, and shortlist lines in checklists (see the Checklist / Procedure template in `references/templates.md`). Not for emphasis.
+- No decorative bold. Bold is for UI labels, commands the reader must type, warnings, short labels that open a paragraph or list item, and shortlist lines in checklists (see the Checklist / Procedure template in `references/templates.md`). Not for emphasis.
 - No emoji as structural elements. No emoji bullets, no emoji headers, no emoji section markers.
 - No section citations ("§4", "§ 4.2", "see section 4", "per section 2(b)"). Name the heading: "see Grammar", not coordinate lookup.
 - No inflated symbolism. "Serves as a testament to" means nothing. State the fact.
@@ -175,7 +175,7 @@ This file holds the rules that apply to all writing. Read the matching reference
 | Cleaning code comments in a project | `references/commands.md` (the "Never touch these comments" table) |
 | Personal writing: a profile README, bio, or About page | `references/personal-voice.md` |
 | Planning a doc set, or writing examples or method references | `references/doc-structure.md` |
-| Writing a README, how-to, reference doc, checklist, or changelog | `references/templates.md` |
+| Writing a README, how-to, API endpoint doc, checklist, or changelog | `references/templates.md` |
 | Writing or rewriting a story, bug, task, spike, or epic | `references/tickets.md` |
 | Adding or editing a diagram | `references/diagrams.md` |
 | Replacing a word or checking a term | `references/word-swaps.md` |
@@ -190,7 +190,7 @@ A ticket is for the person who does the work. It answers what changes, why, and 
 
 ## Commands
 
-`/red-pen` cleans docs or code comments. Sources include a repo, an attached file, a Notion, Confluence, or Google Docs page, and a tracker ticket. The default is a preview. Nothing is written until the user passes `--fix`. Platform pages also need an explicit yes before the push. `/red-pen onboard` records the team's defaults in `.red-pen.yml`, an AGENTS.md or CLAUDE.md section, or both. The full command reference is in `references/commands.md`.
+`/red-pen` cleans docs or code comments. Sources include a repo, an attached file, a Notion, Confluence, or Google Docs page, and a tracker ticket. The command defaults to a preview and writes nothing until the user passes `--fix`. A plain request such as "clean up this README" means edit the file. Platform pages always need an explicit yes before the push. `/red-pen onboard` records the team's defaults in `.red-pen.yml`, an AGENTS.md or CLAUDE.md section, or both. The full command reference is in `references/commands.md`.
 
 ## Self-check before delivery
 
@@ -202,7 +202,7 @@ This is the delivery gate. Run it on every piece of writing. For a file, run the
 4. Search for words in `references/word-swaps.md`. Replace any hits, unless the word names the technical thing. Examples: a "Technical terms" entry, compiler or SQL optimization, a product name.
 <!-- red-pen-ignore-start -->
 5. Search for "should", "may", "might", "could", "would." Replace each one and keep its meaning: required, recommended, optional, or uncertain.
-6. Search for bold text. Is each instance a UI label, a command, a warning, or a checklist shortlist line? If not, remove the bold.
+6. Search for bold text. Is each instance a UI label, a command, a warning, an opening label, or a checklist shortlist line? If not, remove the bold.
 7. Search for "just", "simply", "easily", "straightforward." Delete them.
 8. Search for "Overall", "In summary", "In conclusion", "It is worth noting", "It is important to note." Delete the sentence or rewrite it as a fact.
 <!-- red-pen-ignore-end -->

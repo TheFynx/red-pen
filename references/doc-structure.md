@@ -50,7 +50,7 @@ Examples are how readers confirm they understand. Every example must work.
 
 ### Method / function reference
 
-Use this pattern for every method, function, or endpoint in a reference doc. Every method looks the same.
+Use this pattern for every method or function in a reference doc. Every method looks the same. For an API endpoint, use the [API endpoint](templates.md#api-endpoint) template.
 
 ```
 ## method_name

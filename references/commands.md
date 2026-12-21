@@ -4,7 +4,9 @@ Part of the red-pen skill. The core rules in `SKILL.md` apply here too.
 
 When invoked with arguments, red-pen applies Edit mode to the target. The target can be repo files, an attached file, a link to a platform doc, or a connected service.
 
-**The default is always preview.** Red-pen never writes or pushes back unless the user passes `--fix`. It never commits unless the user passes `--commit` or tells it to commit. Preview generates a side-by-side comparison showing the original and the cleaned version.
+**The `/red-pen` command defaults to preview.** It never writes or pushes back unless the user passes `--fix`. It never commits unless the user passes `--commit` or tells it to commit. Preview generates a side-by-side comparison showing the original and the cleaned version.
+
+**A plain request edits the file.** "Clean up this README" asks for the edit, so make it without a preview. The guardrails in `references/editing.md` still apply. Platform pages still need approval. See [Platform writes](#platform-writes).
 
 ## No arguments
 

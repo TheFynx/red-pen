@@ -18,10 +18,10 @@ Read this before writing or editing documentation.
 ## Formatting
 
 - Headings carry structure, not commentary. "Install" not "Getting started with installation."
-- A heading must cover at least two sentences or items. If it covers one sentence, fold it into the previous section.
+- A heading must cover at least two sentences or items. If it covers one sentence, fold it into the previous section. Sections in the red-pen templates, such as a ticket, can be one line.
 - Vertical lists are for three or more parallel items or steps. Two items go in a sentence.
 - Numbered lists for sequential steps. Bullet lists for unordered items.
-- Tables for structured data with three or more columns. Two columns can be a bullet list ("term: description"). Do not use definition lists in Markdown. GitHub and most Markdown renderers do not support them. AsciiDoc and reStructuredText support them, so use them there.
+- Tables for structured data the reader scans or compares. Two columns are fine in a table or a bullet list ("term: description"). Do not use definition lists in Markdown. GitHub and most Markdown renderers do not support them. AsciiDoc and reStructuredText support them, so use them there.
 - One blank line between sections. No decorative whitespace.
 - No horizontal rules unless separating fundamentally different content on the same page.
 
