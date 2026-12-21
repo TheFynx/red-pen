@@ -18,6 +18,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 | Facts and exceptions | Never cut relevant facts or context. The user decides every exception to a rule |
 | Chat replies | Important information first, then details. Memory is labeled as memory |
 | Messages | Email and Slack: your voice, one question per item, never longer than the original |
+| Broader audience | Rewrites technical text for non-technical readers |
 | Sentence rules | 20-word max procedural, 25-word max descriptive |
 | Voice and tone | No hype, no minimizing, no promises |
 | Grammar | No contractions, active voice, limited modals (can/will/must) |

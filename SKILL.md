@@ -1,12 +1,14 @@
 ---
 name: red-pen
 argument-hint: "[docs | comments | file or link] [--fix]"
-description: Write chat replies, emails, Slack messages, technical documentation, and code comments in plain, direct language. Use for every chat reply, and when writing or editing emails, Slack messages, READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user runs /red-pen. Not for marketing copy, blog posts, or fiction.
+description: Write chat replies, emails, Slack messages, technical documentation, and code comments in plain, direct language. Use for every chat reply, and when writing or editing emails, Slack messages, READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user asks to rewrite something for a broader or non-technical audience, or runs /red-pen. Not for marketing copy, blog posts, or fiction.
 ---
 
 # Red Pen
 
 Write text that a tired reader understands on one read. No filler. No qualifiers. No AI slop. State the fact, show the step, move on.
+
+Do not bury the lede. Put the main point first. Keep it concise, but understandable.
 
 This skill applies to chat replies, messages (email, Slack, and similar), and technical writing: documentation, code comments, PR descriptions, commit messages, and tickets. Documentation includes READMEs, how-tos, guides, reference docs, runbooks, and changelogs.
 
@@ -80,6 +82,19 @@ Use these rules for email, Slack, and similar messages the user sends.
 - Keep "I think" and "I assume" where the user is not sure.
 - Cut the thinking out loud. Keep the relevant facts.
 - Never put the user's messages, names, or links in a repo or public doc.
+
+## Broader audience
+
+Use this when the user asks to rewrite something for a broader or non-technical audience.
+
+- Say what happened and what it means for the reader. Leave out how it was done.
+- Replace technical terms with plain words. Keep a name the reader knows, such as SOC 2.
+- Keep done and planned separate. Never present planned work as finished.
+- Keep anything the reader must do, and any date that affects them.
+
+Technical: "We rotated the leaked API key and revoked its sessions. The PR to move it to the secrets manager merges Monday."
+
+Broader audience: "The exposed key no longer works. On Monday, we finish the fix that keeps new keys safe."
 
 ## Reference files
 
