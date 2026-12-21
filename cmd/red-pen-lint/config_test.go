@@ -190,9 +190,8 @@ func TestCustomSectionsInLint(t *testing.T) {
 		t.Errorf("lintTicket with a custom cap = %v, want one ticket-title hit", got)
 	}
 
-	// A file with one of two custom sections is not confidently the team's
-	// ticket, so auto-detect stays quiet. Forcing the type reports the miss
-	// by the team's own name.
+	// One of two custom sections is too weak a signal, so auto-detect stays quiet.
+	// Forcing the type reports the miss by the team's own name.
 	thin := strings.Join([]string{"# Export rows", "", "## Problem", "", "Support copies rows by hand.", ""}, "\n")
 	got = hits(lintTicket(strings.Split(thin, "\n"), "", cfg))
 	if len(got) != 0 {

@@ -98,7 +98,7 @@ Load the red-pen skill with the skill tool (id red-pen), then apply it to this t
 
 Claude Code needs no command file. The skill registers `/red-pen` on its own.
 
-`/red-pen onboard` sets up a repo's team defaults without reading the reference files. See [Onboard](references/commands.md#red-pen-onboard).
+`/red-pen onboard` asks a few questions and records a repo's team defaults. See [Onboard](references/commands.md#red-pen-onboard).
 
 ## Agents without skill support
 
@@ -108,7 +108,7 @@ Any agent that reads repository files can follow the skill without a loader.
 2. Add one line to `AGENTS.md` or the instructions file: "For documentation work, read `tools/red-pen/SKILL.md` first, then follow it."
 3. The agent loads the reference files when `SKILL.md` points at them.
 
-For claude.ai on the web: paste the `SKILL.md` body into project knowledge, or enable it through the skills feature in account settings.
+For claude.ai on the web: upload the skill with its `references/` folder in account settings. You can also paste the `SKILL.md` body into project knowledge, but then the reference files are missing.
 
 ## Platform connectors
 
@@ -127,6 +127,17 @@ red-pen-lint README.md docs/*.md
 ```
 
 Exit 1 means the linter found violations to review. Word-swap suggestions print as findings and do not fail the run. The linter is a guide, not a measuring stick or an absolute rule. After you review the hits, run the self-check in `SKILL.md`. See [Lint check](references/lint.md) for the full behavior.
+
+## Verify a release
+
+Release archives come with a signed `checksums.txt`. This checks the signature:
+
+```bash
+cosign verify-blob checksums.txt \
+  --bundle checksums.txt.sigstore.json \
+  --certificate-identity-regexp '^https://github\.com/TheFynx/red-pen/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
 
 ## Update and remove
 

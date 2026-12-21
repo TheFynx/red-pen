@@ -6,18 +6,14 @@ import (
 	"strings"
 )
 
-// Ticket mode checks a story, bug, task, spike, or epic against the templates
-// in references/tickets.md. It runs when --ticket is passed, or when a file
-// covers three sections of one ticket type.
+// Ticket mode checks a file against the templates in references/tickets.md.
+// It runs with --ticket, or when a file covers three sections of one type.
 
 // Ticket titles are scanned in a list view, so they stay short.
 const maxTitleWords = 10
 
-// Auto-detect waits until this many of a type's sections are present. Two
-// built-in matches are not enough: "Problem" and "Outcome" also appear in
-// ordinary design docs that are not tickets. A custom section list may hold
-// fewer sections, and its own names are stronger signals, so the gate drops
-// to the list length.
+// Two matches are not enough: design docs also use "Problem" and "Outcome".
+// A shorter custom list lowers this to its own length.
 const minAutoSections = 3
 
 type section struct {
@@ -61,17 +57,15 @@ var ticketTypes = map[string][]section{
 // A bucket epic holds ad hoc work with no finish line, so it has no end state.
 var bucketEpic = []section{secPurpose, secInScope, secOutScope, secEntryRule, secCadence}
 
-// Only a strong marker counts toward an epic looking like a bucket. "Purpose"
-// alone is not enough: design docs and RFCs carry a Purpose heading all the
-// time. Scope headings do not count either, for the same reason.
+// Purpose and scope headings do not mark a bucket epic, because design docs and
+// RFCs use them too.
 var bucketMarkers = []section{secEntryRule, secCadence}
 
 // detectType walks this list, so ties go to the earlier type.
 var typeOrder = []string{"bug", "spike", "epic", "story", "task"}
 
-// requiredFor returns the sections a ticket of this type must have. A custom
-// list from .red-pen.yml replaces the built-in list, including the bucket
-// epic handling.
+// requiredFor returns the sections this ticket type must have. A custom list
+// replaces the built-in list, including the bucket epic handling.
 func requiredFor(ticketType string, hs []heading, cfg ticketConfig) []section {
 	if ss, ok := cfg.sections[ticketType]; ok {
 		return ss
@@ -182,9 +176,8 @@ func present(sections []section, hs []heading) (found, missing []section) {
 	return found, missing
 }
 
-// detectType picks the type whose required sections the file covers best.
-// It walks typeOrder, so ties go to the earlier type. It returns "" and a
-// covered count of 0 when no ticket heading matches.
+// detectType picks the type whose sections the file covers best. Ties go to the
+// earlier type in typeOrder. No match returns "" and 0.
 func detectType(hs []heading, cfg ticketConfig) (string, int) {
 	best, bestScore := "", 0
 	for _, t := range typeOrder {

@@ -9,9 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  # The linter is installed and run on all three desktop platforms, so build and
-  # test all three. The test suite is pure-Go string and file work, and it gates
-  # everywhere: no platform gets an advisory pass.
+  # Users run the linter on all three desktop platforms, so all three must pass.
   build:
     name: build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -43,11 +41,8 @@ jobs:
       - name: Test
         run: go test -race ./...
 
-  # The release ships a cross-compiled target matrix (.goreleaser.yaml) that CI
-  # would otherwise never compile. A target-specific break then surfaces only on
-  # release day. goreleaser build compiles the matrix itself, so this job cannot
-  # drift from the release config. CGO stays off; every target cross-compiles
-  # from one runner.
+  # Compiles every release target from .goreleaser.yaml, so a target-specific
+  # break shows up here and not on release day.
   cross-compile:
     runs-on: ubuntu-latest
     steps:
@@ -68,11 +63,8 @@ jobs:
           version: "~> v2"
           args: build --snapshot --clean
 
-  # cross-compile only exercises `goreleaser build`. The signs:/sboms: blocks in
-  # .goreleaser.yaml otherwise run for the first time inside a real tag push, so
-  # this job runs the full release pipeline as a snapshot before merge. Keyless
-  # cosign needs an OIDC token, which fork PRs cannot get; those run the
-  # cross-compile job only.
+  # Tests signing and SBOMs before a real tag push. Fork PRs skip this job,
+  # because keyless cosign needs an OIDC token they cannot get.
   release-snapshot:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
@@ -154,7 +146,7 @@ jobs:
 
       - name: gosec
         run: |
-          go install github.com/securego/gosec/v2/cmd/gosec@v2.29.0
+          go install github.com/securego/gosec/v2/cmd/gosec@v2.31.0
           gosec ./...
 
       # Fails on any known vulnerability reachable from our code paths.

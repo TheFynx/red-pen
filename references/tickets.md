@@ -274,6 +274,6 @@ story-sections: Problem, Outcome, Acceptance criteria
 
 A custom section list holds fewer sections than the built-in one, so auto-detect lowers its bar to the list length.
 
-The complete example, with every key commented, is in `examples/red-pen.example.yml`. The agent-facing answers go in an AGENTS.md or CLAUDE.md section. `examples/agents-red-pen.example.md` shows the block. To produce both by answering questions, run `/red-pen onboard`.
+The complete example, with every key commented, is in [red-pen.example.yml](https://github.com/TheFynx/red-pen/blob/master/examples/red-pen.example.yml). The agent-facing answers go in an AGENTS.md or CLAUDE.md section. [agents-red-pen.example.md](https://github.com/TheFynx/red-pen/blob/master/examples/agents-red-pen.example.md) shows the block. To produce both by answering questions, run `/red-pen onboard`.
 
 To lint a ticket from a tracker, write it to a temporary `.md` file first.

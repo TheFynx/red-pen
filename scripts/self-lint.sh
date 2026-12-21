@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Self-lint: build the linter, then run it over the documentation set.
-# Docs voice covers every Markdown file. The profile example runs under the
-# personal voice. The examples/before-* files are intentional slop and stay out.
-# Violations (exit 1) are reported and do not block. Any other failure does.
+# Lint the docs. Violations (exit 1) are reported and do not block. Other errors do.
+# The examples/before-* files are intentional slop and stay out.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"

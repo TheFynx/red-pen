@@ -9,17 +9,12 @@ import (
 	"strings"
 )
 
-// .red-pen.yml is optional repo config. The linter reads only the lint keys:
-// ticket-detect, max-title-words, and the per-type section lists, such as
-// story-sections. Every other key, such as tracker, is agent-facing and
-// ignored here. The nearest file walking up from the linted file wins.
-// Command-line flags win over config.
-
+// Optional repo config. The nearest file walking up wins, and flags win over it.
+// Agent-facing keys, such as tracker, are ignored here.
 const configName = ".red-pen.yml"
 
-// ticketConfig holds what the linter reads from a config file. maxTitleWords
-// at 0 means the built-in default. sections is a custom required list per
-// ticket type, and is empty when the repo uses the built-in templates.
+// maxTitleWords at 0 means the built-in default. sections holds custom required
+// headings per ticket type, and is empty for the built-in templates.
 type ticketConfig struct {
 	autodetect    bool
 	maxTitleWords int
@@ -86,10 +81,8 @@ func (c *ticketConfig) apply(key, val string, lineNum int) error {
 	return nil
 }
 
-// applySections records a custom section list for one ticket type, so a team
-// can pin the headings its own tickets need. Names are comma separated. The
-// headings match by normalized text, and the built-in aliases stop applying
-// to that type.
+// applySections records a comma-separated list of custom headings for one type.
+// The built-in aliases stop applying to that type.
 func (c *ticketConfig) applySections(ticketType, val string, lineNum int) error {
 	if _, ok := ticketTypes[ticketType]; !ok {
 		return fmt.Errorf("line %d: unknown ticket type %q: use story, bug, task, spike, or epic", lineNum, ticketType)

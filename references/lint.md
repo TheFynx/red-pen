@@ -28,7 +28,7 @@ It reports two severities:
 - Keep the word when it names the technical thing in context: compiler or SQL optimization, a product name, or a Technical terms entry.
 - To remove a kept word from the report, add an ignore directive around the text (see [Ignore a line or region](#ignore-a-line-or-region)).
 
-Sentence length uses 20 words for numbered list items, because those are steps. Everything else uses 25 words. Word checks and sentence length also run on table cells. Headings skip the word checks.
+Sentence length uses 20 words for numbered list items, because those are steps. A sentence that wraps across lines counts as one. Everything else uses 25 words. Word checks and sentence length also run on table cells. Headings skip the word checks.
 
 It skips YAML frontmatter, fenced code blocks (backticks or tildes), indented code blocks, inline code, HTML blocks, HTML tags, and HTML comments.
 
@@ -36,7 +36,7 @@ Exit code 0 means no mechanical violations. Exit code 1 means violations. Neithe
 
 - The hit is right: fix the text.
 <!-- red-pen-ignore-next-line -->
-- The hit is wrong, such as "May" the month: keep the text.
+- The hit is wrong, such as "just" in "a just cause": keep the text.
 - The fix loses a relevant fact or changes the meaning: keep the text and tell the user.
 
 Never change the meaning to get a clean run. Then run the self-check. The self-check is the delivery gate.

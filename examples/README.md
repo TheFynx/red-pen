@@ -32,16 +32,18 @@ The before files come from public docs or the maintainer's own writing. The afte
 
 ## Linting the examples
 
+Run these commands from the repo root.
+
 The technical "after" files pass the linter under the default docs voice:
 
 ```bash
-go run ./cmd/red-pen-lint after-getting-started.md after-bootstrap.md
+go run ./cmd/red-pen-lint examples/after-getting-started.md examples/after-bootstrap.md
 ```
 
 Profile READMEs use the personal voice. Lint them with `--voice personal`:
 
 ```bash
-go run ./cmd/red-pen-lint --voice personal after-profile-readme.md
+go run ./cmd/red-pen-lint --voice personal examples/after-profile-readme.md
 ```
 
 Under the docs voice, that file reports its kept contractions, which is expected. See [personal voice](../references/personal-voice.md).
@@ -49,7 +51,7 @@ Under the docs voice, that file reports its kept contractions, which is expected
 The ticket "after" files also pass the ticket checks. The linter detects them as tickets from their headings:
 
 ```bash
-go run ./cmd/red-pen-lint after-ticket-bug.md after-ticket-story.md after-ticket-epic.md
+go run ./cmd/red-pen-lint examples/after-ticket-bug.md examples/after-ticket-story.md examples/after-ticket-epic.md
 ```
 
 ## Config examples

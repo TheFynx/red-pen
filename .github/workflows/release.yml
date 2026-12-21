@@ -1,9 +1,7 @@
 name: Release
 
-# Only version tags cut a release. Pushing any other tag publishes nothing.
-# The workflow can also be run by hand from Actions with a bump choice, which
-# creates the tag in the same job; the tag push it makes does not retrigger
-# this workflow, so the job keeps publishing.
+# Only version tags cut a release. A manual run creates the tag and publishes in
+# the same job, because its tag push does not retrigger this workflow.
 on:
   push:
     tags:
@@ -40,9 +38,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      # A tag push releases as that tag. A manual run computes the next stable
-      # tag from the latest existing one, creates and pushes it, and continues
-      # publishing in this same job.
+      # A tag push releases as that tag. A manual run creates and pushes the next
+      # stable tag first.
       - name: Resolve release tag
         id: tag
         env:
