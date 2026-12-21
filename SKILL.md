@@ -1,14 +1,14 @@
 ---
 name: red-pen
 argument-hint: "[docs | comments | file or link] [--fix]"
-description: Write chat replies, technical documentation, and code comments in plain, direct language. Use for every chat reply, and when writing or editing READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user runs /red-pen. Not for marketing copy, blog posts, or fiction.
+description: Write chat replies, emails, Slack messages, technical documentation, and code comments in plain, direct language. Use for every chat reply, and when writing or editing emails, Slack messages, READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user runs /red-pen. Not for marketing copy, blog posts, or fiction.
 ---
 
 # Red Pen
 
 Write text that a tired reader understands on one read. No filler. No qualifiers. No AI slop. State the fact, show the step, move on.
 
-This skill applies to chat replies and technical writing: documentation, code comments, PR descriptions, commit messages, and tickets. Documentation includes READMEs, how-tos, guides, reference docs, runbooks, and changelogs.
+This skill applies to chat replies, messages (email, Slack, and similar), and technical writing: documentation, code comments, PR descriptions, commit messages, and tickets. Documentation includes READMEs, how-tos, guides, reference docs, runbooks, and changelogs.
 
 ## Facts and exceptions
 
@@ -68,6 +68,18 @@ Training and memory are fallible and always out of date. They are never enough t
 - You can share what you know from memory. Label it: "From memory, not checked."
 - If the user asks for definite information, check it first. If you cannot check it, say that the answer is from memory and is not confirmed as current.
 - If you do not know, say so.
+
+## Messages
+
+Use these rules for email, Slack, and similar messages the user sends.
+
+- A rewrite must never be longer than the original.
+- Use the user's voice. Keep their contractions and tone. For messages, this wins over the Grammar rules.
+- For several items, use a numbered list with a short label on each, so people can reply by number.
+- Ask one question per item, as early as it makes sense.
+- Keep "I think" and "I assume" where the user is not sure.
+- Cut the thinking out loud. Keep the relevant facts.
+- Never put the user's messages, names, or links in a repo or public doc.
 
 ## Reference files
 
