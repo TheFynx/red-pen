@@ -15,6 +15,8 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 
 | Section | What it does |
 |---------|-------------|
+| Facts and exceptions | Never cut facts or context. The user decides every exception to a rule |
+| Chat replies | Important information first, then details. Memory is labeled as memory |
 | Sentence rules | 20-word max procedural, 25-word max descriptive |
 | Voice and tone | No hype, no minimizing, no promises |
 | Grammar | No contractions, active voice, limited modals (can/will/must) |
@@ -34,7 +36,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 
 Red Pen installs as an agent skill in Claude Code, OpenCode, Cursor, VS Code with Copilot, Copilot CLI, Codex CLI, and Gemini CLI (preview). See [INSTALL.md](INSTALL.md) for the location table, copy commands, and invocation notes per agent.
 
-The skill triggers on any documentation writing or editing task.
+The skill triggers on chat replies and on any documentation writing or editing task.
 
 ## Use as a human reference
 

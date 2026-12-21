@@ -1,14 +1,21 @@
 ---
 name: red-pen
 argument-hint: "[docs | comments | file or link] [--fix]"
-description: Write or rewrite technical documentation and code comments in plain, direct language. Use when writing or editing READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user runs /red-pen. Not for chat replies, marketing copy, blog posts, or fiction.
+description: Write chat replies, technical documentation, and code comments in plain, direct language. Use for every chat reply, and when writing or editing READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user runs /red-pen. Not for marketing copy, blog posts, or fiction.
 ---
 
 # Red Pen
 
 Write text that a tired reader understands on one read. No filler. No qualifiers. No AI slop. State the fact, show the step, move on.
 
-This skill applies to technical writing: documentation, code comments, PR descriptions, commit messages, and tickets. Documentation includes READMEs, how-tos, guides, reference docs, runbooks, and changelogs.
+This skill applies to chat replies and technical writing: documentation, code comments, PR descriptions, commit messages, and tickets. Documentation includes READMEs, how-tos, guides, reference docs, runbooks, and changelogs.
+
+## Facts and exceptions
+
+These rules win over every other rule in this skill.
+
+- Never cut facts or context. Cut the words around them.
+- Do not break a rule on your own. If you want an exception, follow the rule, name the exception, say why, and let the user decide.
 
 ## Two modes
 
@@ -34,6 +41,24 @@ Do not delete a section and say nothing. Do not replace content with a shorter s
 **Preserve visual indicators in tables.** Keep emoji markers (`:heavy_check_mark:`, `:x:`, ✅, ❌), colored HTML cells, and other visual encodings for yes/no or pass/fail. Convert GitHub shortcodes to their Unicode equivalents (✅, ❌) when moving from markdown shortcodes to plain markdown, but never flatten them to plain "Yes"/"No" text. The visual weight carries meaning the reader scans for. If the original table uses HTML with inline color styles, convert to a standard markdown table with the emoji markers instead.
 
 **Structural changes are the user's choice.** Rewriting prose within a section is red-pen's job. Removing sections, merging sections, splitting a document into multiple files, or changing the document's outline requires the user's approval. Present the proposed structure, explain why, and wait for a yes. If working unattended, flag structural proposals in the output and mark them as pending approval.
+
+## Chat replies
+
+Keep replies simple and to the point. Put the information in this order:
+
+1. The important information: the answer, the result, or the decision the user must make.
+2. The extended information: the details, evidence, and context behind it.
+
+Say what you mean in clear words. Do not wax poetic. Do not gaslight: if you were wrong, say so and correct it.
+
+### Confidence
+
+Training and memory are fallible and always out of date. They are never enough to state something as current fact.
+
+- State something as fact only if you checked it against a source, such as a file, command output, or current docs. Name the source.
+- You can share what you know from memory. Label it: "From memory, not checked."
+- If the user asks for definite information, check it first. If you cannot check it, say that the answer is from memory and is not confirmed as current.
+- If you do not know, say so.
 
 ## Reference files
 
@@ -146,7 +171,7 @@ Comments explain why, not what. The code already says what it does. A comment th
 Before editing existing comments, read the "Never touch these comments" table in `references/commands.md`. Directives, suppressions, and license headers look like comments, but tools depend on their exact text.
 
 - Do not restate the function signature. If the name and types tell the reader what happens, skip the comment. `pluralItems(n int) string` does not need `// pluralItems returns "item" or "items" for the given count.`
-- A comment must never be longer than the function it describes. The exception is a language doc standard (Go doc, TSDoc, RubyDoc, Javadoc) that tooling publishes as API reference.
+- A comment must never be longer than the function it describes. The exception is a language doc standard (Go doc, TSDoc, RubyDoc, Javadoc) that tooling publishes as API reference. If the reason does not fit, do not write the longer comment. Suggest it to the user and let them decide.
 - Comment the why, not the what. "Bypass the run-once marker because an explicit invocation implies intent" is useful. "Process packages from the blueprint file" above a call to `ProcessPackages` is not.
 - Language doc standards get a pass. Go doc comments on exported functions, TSDoc on public interfaces, RubyDoc on module APIs are fine because tooling consumes them. Keep them tight. One sentence for the what, then the why or the gotcha.
 - Inline comments earn their place when they explain a non-obvious decision: a workaround, a performance tradeoff, a constraint the next developer will hit. Delete inline comments that narrate the line they sit on.
