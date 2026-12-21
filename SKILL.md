@@ -20,6 +20,15 @@ These rules win over every other rule in this skill.
 - Leave out facts that are true but do not serve that intent.
 - Do not break a rule on your own. If you want an exception, follow the rule, name the exception, say why, and let the user decide.
 
+## Local files
+
+A gitignored file, such as `.local/plan.md`, exists only on the user's machine. Nobody else can open it.
+
+- Never link to it, cite it, or name it as a source in anything other people read. That includes docs, code comments, commit messages, PRs, tickets, and messages.
+- Before you name a repo file, run `git ls-files <path>`. If it prints nothing, the file is not in the repo.
+- If readers need the information, write it where they can read it. Ask the user before you publish content from a local file.
+- In a chat reply to the user, you can name a local file. Say that it is local only.
+
 ## Chat replies
 
 Keep replies simple and to the point. Put the information in this order:
@@ -208,6 +217,7 @@ This is the delivery gate. Run it on every piece of writing. For a file, run the
 <!-- red-pen-ignore-end -->
 9. Read the first sentence of each section. Does it state a fact or an action? If it restates the heading, delete it.
 10. Read the last sentence of each section. Is it a summary of what the section already said? Delete it.
+11. Check every file you name. Can the reader open it? If it is gitignored or not committed, remove the reference.
 
 For documentation, also run the self-check in `references/documentation.md`.
 

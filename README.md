@@ -16,6 +16,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 | Section | What it does |
 |---------|-------------|
 | Facts and exceptions | Never cut relevant facts or context. The user decides every exception to a rule |
+| Local files | Never point other people to gitignored files |
 | Chat replies | Important information first, then details. Memory is labeled as memory |
 | Messages | Email and Slack: your voice, one question per item, never longer than the original |
 | Broader audience | Rewrites technical text for non-technical readers |
@@ -32,7 +33,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 | Tickets | Story, bug, task, spike, true and bucket epics, acceptance criteria, ticket lint |
 | Onboard | `/red-pen onboard` records the tracker, ticket style, and lint defaults |
 | Lint check | Go linter sweep, plus the manual self-check as the delivery gate |
-| Self-check | 10 items for all writing, plus 5 for documentation |
+| Self-check | 11 items for all writing, plus 5 for documentation |
 
 ## Use as a Claude skill
 

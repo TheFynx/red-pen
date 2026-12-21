@@ -12,7 +12,7 @@ Each "before" file is the original. Each "after" file rewrites the same content 
 | Getting started guide | [before-getting-started.md](before-getting-started.md) | [after-getting-started.md](after-getting-started.md) |
 | Bootstrap process docs | [before-bootstrap.md](before-bootstrap.md) | [after-bootstrap.md](after-bootstrap.md) |
 | GitHub Action README | [before-github-action-readme.md](before-github-action-readme.md) | [after-github-action-readme.md](after-github-action-readme.md) |
-| eBook tool README | [before-ebook2audiobook-readme.md](before-ebook2audiobook-readme.md) | [after-ebook2audiobook-readme.md](after-ebook2audiobook-readme.md) |
+| eBook tool README | [before-ebook2audiobook-readme.md](before-ebook2audiobook-readme.md) | [after-ebook2audiobook-readme.md](after-ebook2audiobook-readme.md), [roadmap](after-ebook2audiobook-roadmap.md) |
 | Bug ticket | [before-ticket-bug.md](before-ticket-bug.md) | [after-ticket-bug.md](after-ticket-bug.md) |
 | Story ticket | [before-ticket-story.md](before-ticket-story.md) | [after-ticket-story.md](after-ticket-story.md) |
 | Bucket epic | [before-ticket-epic.md](before-ticket-epic.md) | [after-ticket-epic.md](after-ticket-epic.md) |
@@ -27,7 +27,7 @@ The before files come from public docs or the maintainer's own writing. The afte
 | before/after-getting-started.md | Maintainer's Reeve project docs (unpublished) | Maintainer's own |
 | before/after-bootstrap.md | Maintainer's RWR project docs (unpublished) | Maintainer's own |
 | before/after-github-action-readme.md | [actions-template-sync](https://github.com/AndreasAugustin/actions-template-sync) | MIT |
-| before/after-ebook2audiobook-readme.md | [ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook) | Apache-2.0 |
+| before/after-ebook2audiobook-readme.md, after-ebook2audiobook-roadmap.md | [ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook) | Apache-2.0 |
 | before/after-ticket-*.md | Synthetic. The company, services, and numbers are made up. | Maintainer's own |
 
 ## Linting the examples
