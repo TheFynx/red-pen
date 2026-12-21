@@ -15,7 +15,7 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 
 | Section | What it does |
 |---------|-------------|
-| Facts and exceptions | Never cut facts or context. The user decides every exception to a rule |
+| Facts and exceptions | Never cut relevant facts or context. The user decides every exception to a rule |
 | Chat replies | Important information first, then details. Memory is labeled as memory |
 | Sentence rules | 20-word max procedural, 25-word max descriptive |
 | Voice and tone | No hype, no minimizing, no promises |

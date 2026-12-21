@@ -14,7 +14,8 @@ This skill applies to chat replies and technical writing: documentation, code co
 
 These rules win over every other rule in this skill.
 
-- Never cut facts or context. Cut the words around them.
+- Never cut relevant facts or context. A fact is relevant if it serves the intent of the question or the document.
+- Leave out facts that are true but do not serve that intent.
 - Do not break a rule on your own. If you want an exception, follow the rule, name the exception, say why, and let the user decide.
 
 ## Two modes
@@ -48,6 +49,14 @@ Keep replies simple and to the point. Put the information in this order:
 
 1. The important information: the answer, the result, or the decision the user must make.
 2. The extended information: the details, evidence, and context behind it.
+
+Answer what the user wants to know. Example: "What is the sky like today?"
+
+| Reply | Verdict |
+|-------|---------|
+| "The sky is cloudy." | Good. The user wants to know if it is clear or cloudy. |
+| "The sky is blue." | Bad when it is cloudy. It is a general fact about the sky, and it misses the point. |
+| "The sky is cloudy, above the earth, and planes fly in it." | Bad. The extra facts are true, but the user did not ask for them. |
 
 Say what you mean in clear words. Do not wax poetic. Do not gaslight: if you were wrong, say so and correct it.
 
