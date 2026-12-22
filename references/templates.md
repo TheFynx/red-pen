@@ -44,14 +44,16 @@ How to confirm the task succeeded.
 Problem. Cause. Fix. No filler.
 ```
 
-## Reference / API Doc
+## API endpoint
+
+Use this for an API endpoint. For a method or function, use the "Method / function reference" pattern in [doc-structure.md](doc-structure.md).
 
 ```
-# [Feature or endpoint name]
+# [Endpoint name]
 One sentence: what it does.
 
 ## Syntax
-The call signature or usage pattern.
+The HTTP method and path, or the usage pattern.
 
 ## Parameters
 Table: name, type, required, description.
@@ -101,17 +103,17 @@ List each indicator: light, value, message.
 
 Steps common to all paths go here.
 
-**FOR [CONDITION A]: Continue with section [X-X].**
-**FOR [CONDITION B]: Continue with section [X-X].**
+**FOR [CONDITION A]: Continue with [Branch A Name].**
+**FOR [CONDITION B]: Continue with [Branch B Name].**
 
 ## [X-X]. [Branch A Name]
-(Continued from [parent section] step [N])
+(Continued from [parent heading], after [last bold line])
 
 **[Device]: [Action]**
 Detail.
 
 ## [X-X]. [Branch B Name]
-(Continued from [parent section] step [N])
+(Continued from [parent heading], after [last bold line])
 
 **[Device]: [Action]**
 Detail.
@@ -126,7 +128,7 @@ need separate shutdown sequences.
 
 **[Symptom or error message]**
 Cause. What to check. How to fix it.
-Reference the main procedure step to
+Name the heading and bold line to
 return to after the fix.
 ```
 
@@ -138,9 +140,9 @@ return to after the fix.
 - One action per bold line.
 - Verify blocks go after a group of steps, not after every step.
 - Notes go before the steps they apply to, not after.
-- Branch points name the condition and the target section. Both branches live in the same document.
+- Branch points name the condition and the target heading. Both branches live in the same document.
 - Troubleshooting is a separate section at the end. Reference it inline only where failures are common.
-- Numbering is hierarchical: 1-1, 1-2, 1-3 for phases. 1-4-1, 1-4-2 for sub-phases.
+- Heading numbers show order only. Refer to a heading by its name. Numbering is hierarchical: 1-1, 1-2, 1-3 for phases. 1-4-1, 1-4-2 for sub-phases.
 
 ## Changelog Entry
 

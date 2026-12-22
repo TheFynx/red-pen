@@ -4,7 +4,9 @@ Part of the red-pen skill. The core rules in `SKILL.md` apply here too.
 
 When invoked with arguments, red-pen applies Edit mode to the target. The target can be repo files, an attached file, a link to a platform doc, or a connected service.
 
-**The default is always preview.** Red-pen never writes, commits, or pushes back unless the user passes `--fix`. Preview generates a side-by-side comparison showing the original and the cleaned version.
+**The `/red-pen` command defaults to preview.** It never writes or pushes back unless the user passes `--fix`. It never commits unless the user passes `--commit` or tells it to commit. Preview generates a side-by-side comparison showing the original and the cleaned version.
+
+**A plain request edits the file.** "Clean up this README" asks for the edit, so make it without a preview. The guardrails in `references/editing.md` still apply. Platform pages still need approval. See [Platform writes](#platform-writes).
 
 ## No arguments
 
@@ -46,11 +48,13 @@ Scan for documentation. Source depends on what is provided (see source detection
 
 Exclude: `vendor/`, `node_modules/`, `.git/`, `CHANGELOG.md`, `LICENSE`, generated files.
 
+Also exclude every folder on the `Doc paths to skip` line of the Red pen section in `AGENTS.md` or `CLAUDE.md`. If the user names a file in one of those folders, ask before editing it.
+
 **Default behavior (no `--fix`).** Generate a side-by-side comparison. For repo scans with many files, group violations by file with line numbers, the violation, and the suggested fix. For single documents (attached files, platform links), produce a full before/after comparison doc.
 
 **With `--fix`.** Apply the rewrites.
 
-- Repo files: rewrite in place, stage with `git add`.
+- Repo files: rewrite in place. Leave the changes unstaged.
 - Platform docs (Notion, Confluence, Google Docs, tickets): show the preview, wait for the user to approve it, then push the cleaned version back. See [Platform writes](#platform-writes).
 - Attached files: generate and deliver the cleaned file.
 
@@ -101,7 +105,7 @@ Rules for these comments:
 - For doc comments with tags, you can rewrite the prose. Keep every tag, its name, and its order.
 - If you are not sure whether a comment is a directive, leave it and list it in the report as "skipped: possible directive."
 
-**Default behavior (no `--fix`).** Report comments that violate red-pen rules. Group by file. For each violation, show the line number, the comment, and the rule broken. Rules: restates the obvious, too long, narrates the code, missing ticket on TODO.
+**Default behavior (no `--fix`).** Report comments that violate red-pen rules. Group by file. For each violation, show the line number, the comment, and the rule broken. Rules: restates the obvious, over two lines or longer than the function, narrates the code, no name or ticket on a TODO.
 
 **With `--fix`.** Rewrite or delete comments in place. Stage changed files. Show a summary.
 
@@ -123,17 +127,18 @@ For a ticket, rewrite the description with `references/tickets.md`. Keep the tit
 
 Set up red-pen in a repo by asking questions, then writing the answers down on request. Run this before the first `/red-pen` in a repo, or after the team changes its process.
 
-Ask at most five questions. Each has a default and can be skipped. A skipped question leaves no trace in any file:
+Ask at most six questions. Each has a default and can be skipped. A skipped question leaves no trace in any file:
 
 1. Which tracker: Jira, Linear, GitHub Issues, GitLab, Asana, Shortcut, Trello, or none.
 2. Story style for new tickets. The choices: Problem and Outcome, the "As a / I want / so that" sentence, or custom. With custom, ask for the headings every story needs, and note them as a `story-sections` list.
 3. Custom section lists for the other types. Ask only if the team wants them: "What headings does a bug, task, spike, or epic need?" Any type left alone keeps the built-in template.
 4. Which doc platforms are in use: Notion, Confluence, Google Docs, or none. This gates the connector advice.
 5. Ticket auto-detect in the linter, on or off. Off is the answer for repos that want ticket checks only behind `--ticket`.
+6. Which doc folders `/red-pen docs` must skip. The answer goes in the `AGENTS.md` or `CLAUDE.md` section, because the linter does not read it.
 
 Then offer the output choice: a `.red-pen.yml` (the default), a `## Red pen` section appended to `AGENTS.md` or `CLAUDE.md`, or both. Show the exact content, wait for an explicit yes, and only then write. Do not overwrite an existing `.red-pen.yml` or Red pen section. Merge into it, or leave it and list the pending answers.
 
-The linter reads `.red-pen.yml`. Its keys and effects are in [tickets.md](tickets.md#repo-config). Complete examples: `examples/red-pen.example.yml` and `examples/agents-red-pen.example.md`.
+The linter reads `.red-pen.yml`. Its keys and effects are in [tickets.md](tickets.md#repo-config). Complete examples: [red-pen.example.yml](https://github.com/TheFynx/red-pen/blob/master/examples/red-pen.example.yml) and [agents-red-pen.example.md](https://github.com/TheFynx/red-pen/blob/master/examples/agents-red-pen.example.md).
 
 ## Platform writes
 
@@ -170,13 +175,29 @@ Use the `pdf` skill for PDF generation and the `docx` skill for Word output.
 
 1. Detect source type and read the content.
 2. For repo files: glob for matching files.
-3. Run the linter on the text. See [Lint check](../SKILL.md#lint-check). The lint is a quick sweep only. Always finish with the self-check before delivering.
+3. Run the linter on the text. See [Lint check](lint.md). The lint is a quick sweep only. Always finish with the self-check before delivering.
 4. Generate side-by-side comparison (default) or apply rewrites (`--fix`).
-5. For `--fix` on repo files: stage changed files with `git add <file>`.
+5. For `--fix` on repo files: leave the changes unstaged, so the user's staged work stays as it was.
 6. For `--fix` on platform docs: get approval, then push changes back via connector. See [Platform writes](#platform-writes).
-7. For `--fix --commit` on repo files: commit all staged changes.
+7. For `--fix --commit` on repo files: commit only the files red-pen changed. See [Commit scope](#commit-scope).
 8. For `--fix --format <format>`: export to the requested format.
 9. Report results: source, violations found, files changed (if `--fix`).
+
+## Commit scope
+
+Commit only when the user gives the command: `--fix --commit`, or a plain request to commit. `--fix` alone never commits.
+
+The commit holds only the files red-pen changed in this run. The user's other staged work stays staged and out of the commit.
+
+1. Before any edit, run `git status --porcelain` and note the files that already have changes.
+2. If a target file already has changes, ask the user before editing it. Otherwise the commit includes their work too.
+3. Name each file in the commit, so git ignores everything else that is staged:
+
+   ```bash
+   git commit -m "red-pen: clean docs" -m "Files: README.md, docs/setup.md" -- README.md docs/setup.md
+   ```
+
+   If git does not track one of those files yet, run `git add <file>` on it first.
 
 ## Scan limits
 

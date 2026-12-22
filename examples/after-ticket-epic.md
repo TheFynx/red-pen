@@ -2,27 +2,35 @@
 
 ## Purpose
 
-Small fixes to build speed, test reliability, and local setup that no product epic owns. Ad hoc work goes here instead of dying in a backlog.
+Work on CI speed, test reliability, and local setup that no single product team owns. Today this work loses priority and is tracked inconsistently.
+
+This epic is ongoing and has no end date. The goals:
+
+- A new laptop runs the app in under an hour.
+- CI is never the bottleneck.
+- A red build always means a real problem.
 
 ## In scope
 
-- CI and local build time.
-- Flaky tests.
-- Local environment setup and scripts.
+- Build and CI speed: caching, parallel runs, and pipeline changes.
+- Test reliability: finding flaky tests, a quarantine process, and test ownership.
+- Local development: setup scripts, containers, and documentation.
 
 ## Out of scope
 
-- New internal tools that take more than one sprint. Write a true epic for those.
-- Product features and product bugs. File them under the product's epic.
+- Unscoped work. This epic is not a dumping ground.
 
 ## Entry rule
 
-A story needs a problem with a number and an owner before it goes in. Example: "CI takes 18 minutes on every push."
+A story must be scoped before it goes in. The full intake criteria are not decided. See Open questions.
 
 ## Review cadence
 
-The platform lead reviews this epic on the first Monday of each month. Stories with no activity for 60 days get closed or moved.
+Regular grooming, ordered by impact and team capacity. The schedule is not decided.
 
-## Links
+## Open questions
 
-- [Intake query](https://example.com/dx-bucket) lists the stories waiting to enter the bucket.
+- What are the intake criteria, and how often is the epic groomed?
+- What are the baselines and targets for CI duration and flaky test rate?
+- What are the baselines for time to first local run and engineer satisfaction?
+- How much capacity does this work get each quarter? Without dedicated capacity, product work takes it.

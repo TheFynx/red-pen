@@ -24,12 +24,12 @@ Skip the question if the user already said which one they want. If working unatt
 
 - Get to the point. Lead with who the author is and what they do. Cut throat-clearing openers and life stories that do not support the point.
 - Do not wax poetic. Cut inflated symbolism, grand claims about passion or journeys, and metaphors that carry no fact.
-- No AI slop vocabulary. Words from the slop list in `references/word-swaps.md` do not sound like a person.
+- Add no AI slop. Never add words from the slop list in `references/word-swaps.md`. If the author wrote one, it stays.
 - No empty self-promotion. Replace adjectives about the author with facts: what they built, who uses it, what it does.
 - No hedging stacks, compulsive summaries, or formulaic transitions.
 - Every claim stays specific. "Passionate about cloud" becomes what the author builds in the cloud.
 
 Edit mode rules still apply in both voices. Do not delete sections, links, or projects without approval.
 
-To lint personal writing in this voice, run the linter with `--voice personal`. See [Lint check](../SKILL.md#lint-check).
+To lint personal writing in this voice, run the linter with `--voice personal`. See [Lint check](lint.md).
 

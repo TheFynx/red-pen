@@ -47,15 +47,8 @@ checksum:
 sboms:
   - artifacts: archive
 
-# Keyless cosign signature over checksums.txt. The installers point at the
-# checksums file, but that file comes from the same release it protects, so the
-# signature carries the authenticity for every artifact it lists. Keyless binds
-# the signature to this repo's GitHub Actions OIDC identity. Verify with:
-#
-#   cosign verify-blob checksums.txt \
-#     --bundle checksums.txt.sigstore.json \
-#     --certificate-identity-regexp '^https://github\.com/TheFynx/red-pen/' \
-#     --certificate-oidc-issuer https://token.actions.githubusercontent.com
+# checksums.txt ships in the release it protects, so this signature is what
+# proves authenticity. To verify it, see "Verify a release" in INSTALL.md.
 signs:
   - cmd: cosign
     signature: "${artifact}.sigstore.json"

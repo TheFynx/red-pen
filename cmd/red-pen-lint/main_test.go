@@ -29,6 +29,52 @@ func TestLintLines(t *testing.T) {
 		input string
 		want  []string
 	}{
+		// Sentences that wrap across lines.
+		{
+			name:  "wrapped bullet counts as one sentence",
+			input: "- " + words(15) + "\n  " + words(15) + ".",
+			want:  []string{"1:sentence-length"},
+		},
+		{
+			name:  "wrapped numbered item keeps the procedural limit",
+			input: "1. " + words(11) + "\n   " + words(11) + ".",
+			want:  []string{"1:sentence-length"},
+		},
+		{
+			name:  "wrapped blockquote counts as one sentence",
+			input: "> [!NOTE]\n> " + words(15) + "\n> " + words(15) + ".",
+			want:  []string{"2:sentence-length"},
+		},
+		{
+			name:  "separate bullets stay separate",
+			input: "- " + words(15) + "\n- " + words(15),
+			want:  []string{},
+		},
+		{
+			name:  "list items inside a quote stay separate",
+			input: "> - " + words(15) + "\n> - " + words(15),
+			want:  []string{},
+		},
+
+		// May the month, and may the modal.
+		{
+			name:  "May the month passes",
+			input: "Released in May 2024. May 5 is the deadline. It ships in April, May, or June.",
+			want:  []string{},
+		},
+		{
+			name:  "may the modal is flagged",
+			input: "It may fail in May.\n\nMay I go?",
+			want:  []string{"1:banned-modal", "3:banned-modal"},
+		},
+
+		// Overall as a summary, and overall as an adjective.
+		{
+			name:  "Overall with a comma is flagged",
+			input: "Overall, it works.\n\nThe overall latency is 5 ms.",
+			want:  []string{"1:compulsive-summary"},
+		},
+
 		// Content that is skipped.
 		{
 			name:  "frontmatter skipped",

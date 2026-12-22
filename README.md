@@ -15,36 +15,41 @@ A reusable writing skill for AI assistants (Claude, Cursor, Copilot) and a refer
 
 | Section | What it does |
 |---------|-------------|
+| Facts and exceptions | Never cut relevant facts or context. The user decides every exception to a rule |
+| Local files | Never point other people to gitignored files |
+| Chat replies | Important information first, then details. Memory is labeled as memory |
+| Messages | Email and Slack: your voice, one question per item, never longer than the original |
+| Broader audience | Rewrites technical text for non-technical readers |
 | Sentence rules | 20-word max procedural, 25-word max descriptive |
 | Voice and tone | No hype, no minimizing, no promises |
 | Grammar | No contractions, active voice, limited modals (can/will/must) |
-| Banned patterns | 13 AI and slop fingerprints to avoid |
+| Banned patterns | 14 AI and slop fingerprints to avoid |
 | Word choice | 160+ word and phrase swaps from verbose to plain |
 | Code and commands | How to present code blocks, placeholders, destructive commands |
 | Examples | Labeling, input/output pairing, legends, method/function reference pattern |
 | Diagrams | Mermaid rules, platform support, declaration order, type guidance |
 | Formatting | Headings, lists, tables, whitespace |
-| Templates | README, How-To, Reference/API, Checklist/Procedure, Changelog |
+| Templates | README, How-To, API endpoint, Checklist/Procedure, Changelog |
 | Tickets | Story, bug, task, spike, true and bucket epics, acceptance criteria, ticket lint |
 | Onboard | `/red-pen onboard` records the tracker, ticket style, and lint defaults |
 | Lint check | Go linter sweep, plus the manual self-check as the delivery gate |
-| Self-check | 14-item checklist to run before delivery |
+| Self-check | 11 items for all writing, plus 5 for documentation |
 
 ## Use as a Claude skill
 
 Red Pen installs as an agent skill in Claude Code, OpenCode, Cursor, VS Code with Copilot, Copilot CLI, Codex CLI, and Gemini CLI (preview). See [INSTALL.md](INSTALL.md) for the location table, copy commands, and invocation notes per agent.
 
-The skill triggers on any documentation writing or editing task.
+The skill triggers on chat replies, emails, Slack messages, and any documentation writing or editing task.
 
 ## Use as a human reference
 
-Read `SKILL.md` as a style guide. The `references/` files cover commands, templates, tickets, document structure, diagrams, and personal voice. Use `references/word-swaps.md` as a lookup table when editing.
+Read `SKILL.md` as a style guide. The `references/` files cover edit mode, documentation rules, linting, commands, templates, tickets, document structure, diagrams, and personal voice. Use `references/word-swaps.md` as a lookup table when editing.
 
 `SKILL.md` holds only the rules that apply to all writing, so it stays short when an assistant loads it. The assistant reads a reference file only when the task needs it.
 
 ## Linter
 
-A Go linter that checks files against the red-pen rules. No external dependencies.
+A Go linter that checks files against the red-pen rules. It is a guide, not a measuring stick or an absolute rule. Read each hit and decide. No external dependencies.
 
 Install:
 
@@ -100,13 +105,16 @@ To skip text that keeps a flagged word for a good reason, put `<!-- red-pen-igno
 ## Files
 
 ```
-SKILL.md                      # Core rules, lint, and self-check (loads every time)
+SKILL.md                      # Core rules and self-check (loads every time)
 INSTALL.md                    # Install paths and steps for each agent
 AGENTS.md                     # Build, test, and self-lint entry points for agents
+references/editing.md         # Guardrails for rewriting existing docs
+references/documentation.md   # Commands, formatting, and self-check for docs
+references/lint.md            # How to run and read the linter
 references/commands.md        # /red-pen commands, sources, comment safety rules
 references/personal-voice.md  # Keep-my-voice rules for profiles and bios
 references/doc-structure.md   # Reader's path, page scope, examples, method references
-references/templates.md       # README, how-to, reference, checklist, changelog templates
+references/templates.md       # README, how-to, API endpoint, checklist, changelog templates
 references/tickets.md         # Story, bug, task, spike, and epic templates and rules
 references/diagrams.md        # Mermaid rules and diagram guidance
 references/word-swaps.md      # Word and phrase replacement tables
@@ -128,7 +136,7 @@ Local tooling uses mise and hk, the same as the maintainer's other Go projects.
 2. Edit in any shape. The pre-commit hook runs gofmt, go vet, golangci-lint, and the docs self-lint. The pre-push hook runs the race tests and the security scans.
 3. Run `mise run ci` or `hk run check` to run every local gate before a push.
 
-CI runs the same gates on every push and pull request. It adds a docs gate that self-lints every Markdown file, a snapshot build of every release target, and a full snapshot of the release pipeline. Pushing a `v*` tag cuts the release through goreleaser: archives per platform, a checksums file, keyless cosign signatures, and SPDX SBOMs. To release from Actions instead, run the Release workflow by hand and pick a bump: patch, minor, or major. The workflow computes the next tag from the latest stable one, creates and pushes it, and publishes in the same run.
+CI runs the same gates on every push and pull request. The docs self-lint reports hits and does not block. CI also adds a snapshot build of every release target, and a full snapshot of the release pipeline. Pushing a `v*` tag cuts the release through goreleaser: archives per platform, a checksums file, keyless cosign signatures, and SPDX SBOMs. To release from Actions instead, run the Release workflow by hand and pick a bump: patch, minor, or major. The workflow computes the next tag from the latest stable one, creates and pushes it, and publishes in the same run.
 
 Keep the local hooks and CI equal in strength. If one adds a gate, add it to both. One quirk: hk's pre-push hook cannot diff a tag push against the remote. Cut releases with `git push --no-verify origin <tag>` when you push a tag yourself. The tag triggers the release workflow, which is the gate that matters for a release.
 

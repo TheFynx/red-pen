@@ -30,7 +30,8 @@ local security = new Mapping<String, Step> {
     exclusive = true
   }
   ["gosec"] {
-    check = "gosec -quiet -fmt=text ./..."
+    // No -quiet: it hides load errors and exits 0.
+    check = "gosec ./..."
     exclusive = true
   }
 }

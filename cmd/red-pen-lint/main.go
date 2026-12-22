@@ -17,7 +17,7 @@ type violation struct {
 	Rule     string
 	Match    string
 	Message  string
-	Severity string // "violation" (must fix) or "finding" (suggestion)
+	Severity string // "violation" (fails the run) or "finding" (suggestion)
 }
 
 func wordPattern(word string) *regexp.Regexp {
@@ -37,21 +37,20 @@ var (
 	enDashRange = regexp.MustCompile(`\d\s?\x{2013}\s?\d`)
 	semicolon   = regexp.MustCompile(`;`)
 
-	// Section-number citation: "§4", "§ 4.2", "§A", "see section 4",
-	// "per section 2(b)". Readers should name the heading ("see Grammar"),
-	// not play coordinate lookup. A "Section 4 describes..." sentence start
-	// stays legal: it names a heading rather than citing by number.
+	// Citations by number, such as "§4" or "see section 4". A sentence that
+	// starts "Section 4 describes..." stays legal, because it names a heading.
 	sectionCitation = regexp.MustCompile(`§\s?[0-9A-Za-z][0-9A-Za-z.]*|(?i)\b(?:see|per|in|under|from|refer\s+to)\s+(?:the\s+)?section\s+\d+(?:\.\d+)*(?:\([a-zA-Z0-9]+\))?`)
 
 	// **Term:** definition pattern (bolded-term-colon-definition). The colon can
 	// sit inside the bold (**Term:** def) or after it (**Term**: def).
 	boldColonDef = regexp.MustCompile(`\*\*[^*]+(?:\*\*:\s|:\*\*\s)`)
 
-	// Contractions. Docs voice writes every one out. The personal voice mode
-	// skips this check. o'clock is a set phrase, not a contraction, so it stays
-	// off the list. Possessive apostrophes ("the server's port") stay off too:
-	// a general 's pattern would flag them.
+	// An explicit list, because a general 's pattern would flag possessives such
+	// as "the server's port". o'clock is a set phrase, so it stays off the list.
 	contractionRe = regexp.MustCompile(`(?i)\b(can't|won't|don't|doesn't|isn't|aren't|wasn't|weren't|wouldn't|shouldn't|couldn't|mustn't|needn't|shan't|daren't|oughtn't|mightn't|hasn't|haven't|hadn't|didn't|it's|that's|there's|here's|what's|who's|where's|when's|why's|how's|let's|we're|they're|you're|there're|we've|they've|you've|would've|should've|could've|must've|might've|who've|i'm|he's|she's|we'll|they'll|you'll|i'll|he'll|she'll|i'd|you'd|he'd|she'd|we'd|they'd|it'd|who'd|that'd|there'd|y'all|gonna|wanna|gotta|kinda|sorta|dunno|lemme|gimme|outta)\b`)
+
+	// "May" the month: after a lowercase word, a digit, or a comma, or before a digit.
+	monthMay = regexp.MustCompile(`([a-z0-9,(]\s+)May\b|\bMay(\s+\d)`)
 
 	numberedItem = regexp.MustCompile(`^\d+[.)]\s+`)
 	bulletItem   = regexp.MustCompile(`^[-*+]\s+`)
@@ -232,6 +231,8 @@ func buildWordRules() []wordRule {
 	add(minimizingWords, "minimizing", "Minimizing word \"%s\". Delete it.", "violation")
 	add(formulaicTransitions, "formulaic-transition", "Formulaic transition \"%s\". Start with the fact.", "violation")
 	add(compulsiveSummaries, "compulsive-summary", "Compulsive summary \"%s\". Delete or rewrite as a fact.", "violation")
+	// Case-sensitive with the comma, so "overall latency" stays legal.
+	rules = append(rules, wordRule{regexp.MustCompile(`\bOverall,`), "compulsive-summary", "Overall,", "Compulsive summary \"Overall,\". Delete or rewrite as a fact.", "violation"})
 	add(cheerleading, "cheerleading", "Cheerleading \"%s\". Delete it.", "violation")
 	add(slopWords, "ai-slop", "AI slop word \"%s\". See word-swaps.md for replacement.", "violation")
 	// Word swaps are findings. A flagged word can name the technical thing, and
@@ -244,7 +245,7 @@ func buildWordRules() []wordRule {
 	return rules
 }
 
-// Rules the personal voice leaves to the author. See "Personal voice" in SKILL.md.
+// Rules the personal voice leaves to the author. See references/personal-voice.md.
 var personalVoiceRelaxed = map[string]bool{
 	"contraction":     true,
 	"banned-modal":    true,
@@ -316,7 +317,7 @@ func main() {
 
 	switch {
 	case len(violations) > 0:
-		fmt.Printf("\n%d violation(s) found.\n", len(violations))
+		fmt.Printf("\n%d violation(s) to review. The linter is a guide. Do not change the meaning to get a clean run.\n", len(violations))
 		os.Exit(1)
 	case len(findings) > 0:
 		fmt.Printf("\nNo violations. %d finding(s) to review.\n", len(findings))
@@ -460,6 +461,7 @@ func lintLines(lines []string) []violation {
 
 		// --- Word and phrase checks (prose and table cells) ---
 
+		line = monthMay.ReplaceAllString(line, "${1}month${2}")
 		for _, r := range wordRules {
 			if r.re.MatchString(line) {
 				violations = append(violations, violation{
@@ -476,9 +478,8 @@ func lintLines(lines []string) []violation {
 	return append(violations, checkSentenceLength(text)...)
 }
 
-// prose returns one entry per source line, with everything the rules do not
-// apply to blanked out: frontmatter, fenced and indented code, HTML blocks and
-// comments, inline code, and ignored regions. Indexes stay aligned with source lines.
+// prose blanks out what the rules skip, such as code, HTML, and ignored regions.
+// It returns one entry per source line, so indexes stay aligned.
 func prose(lines []string) []string {
 	out := make([]string, len(lines))
 	inFrontmatter := len(lines) > 0 && strings.TrimSpace(lines[0]) == "---"
@@ -599,12 +600,20 @@ func checkSentenceLength(lines []string) []violation {
 	}
 
 	var current strings.Builder
-	currentStart := 0
+	currentStart, currentMax, currentKind := 0, 0, ""
+	inQuote := false
 	flush := func() {
 		if current.Len() > 0 {
-			check(current.String(), currentStart, maxDescriptiveWords, "descriptive")
+			check(current.String(), currentStart, currentMax, currentKind)
 			current.Reset()
 		}
+		inQuote = false
+	}
+	// A wrapped sentence spans lines, so each block collects its lines first.
+	start := func(text string, lineNum, max int, kind string) {
+		flush()
+		currentStart, currentMax, currentKind = lineNum, max, kind
+		current.WriteString(text)
 	}
 
 	for i, line := range lines {
@@ -623,21 +632,26 @@ func checkSentenceLength(lines []string) []violation {
 			}
 		case numberedItem.MatchString(trimmed):
 			// Numbered items are steps, so the procedural limit applies.
-			flush()
-			check(numberedItem.ReplaceAllString(trimmed, ""), lineNum, maxProceduralWords, "procedural")
+			start(numberedItem.ReplaceAllString(trimmed, ""), lineNum, maxProceduralWords, "procedural")
 		case bulletItem.MatchString(trimmed):
-			flush()
-			check(bulletItem.ReplaceAllString(trimmed, ""), lineNum, maxDescriptiveWords, "descriptive")
+			start(bulletItem.ReplaceAllString(trimmed, ""), lineNum, maxDescriptiveWords, "descriptive")
 		case strings.HasPrefix(trimmed, ">"):
-			flush()
-			check(strings.TrimSpace(strings.TrimLeft(trimmed, ">")), lineNum, maxDescriptiveWords, "descriptive")
+			text := strings.TrimSpace(strings.TrimLeft(trimmed, "> "))
+			switch {
+			case text == "" || strings.HasPrefix(text, "[!"):
+				flush()
+			case inQuote && !numberedItem.MatchString(text) && !bulletItem.MatchString(text):
+				current.WriteString(" " + text)
+			default:
+				start(text, lineNum, maxDescriptiveWords, "descriptive")
+				inQuote = true
+			}
 		default:
 			if current.Len() == 0 {
-				currentStart = lineNum
+				start(trimmed, lineNum, maxDescriptiveWords, "descriptive")
 			} else {
-				current.WriteString(" ")
+				current.WriteString(" " + trimmed)
 			}
-			current.WriteString(trimmed)
 		}
 	}
 	flush()
@@ -683,7 +697,7 @@ func isTableSeparator(line string) bool {
 }
 
 // The definition-pattern check skips notice blockquotes and bold list labels.
-// Both are sanctioned forms. See Editing guardrails and Formatting in SKILL.md.
+// Both are sanctioned forms. See references/editing.md and references/documentation.md.
 func isLabelShape(trimmed string) bool {
 	return strings.HasPrefix(trimmed, ">") ||
 		bulletItem.MatchString(trimmed) ||

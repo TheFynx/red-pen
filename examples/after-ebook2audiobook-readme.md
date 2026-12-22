@@ -11,15 +11,28 @@ Convert eBooks to audiobooks with chapters and metadata. Runs on CPU or GPU. Sup
 
 [![Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/63Tv3F65k6)](https://discord.gg/63Tv3F65k6)
 
+![Web interface demo](https://raw.githubusercontent.com/DrewThomasson/ebook2audiobook/main/assets/demo_web_gui.gif)
+
+More screenshots: [1](https://raw.githubusercontent.com/DrewThomasson/ebook2audiobook/main/assets/gui_1.png), [2](https://raw.githubusercontent.com/DrewThomasson/ebook2audiobook/main/assets/gui_2.png), [3](https://raw.githubusercontent.com/DrewThomasson/ebook2audiobook/main/assets/gui_3.png), [in-app example](https://github.com/DrewThomasson/VoxNovel/blob/dc5197dff97252fa44c391dc0596902d71278a88/readme_files/example_in_app.jpeg)
+
+## Demos
+
+- [New default Voice](https://github.com/user-attachments/assets/750035dc-e355-46f1-9286-05c1d9e88cea)
+- [ASMR Voice](https://github.com/user-attachments/assets/68eee9a1-6f71-4903-aacd-47397e47e422)
+- [Rainy Day Voice](https://github.com/user-attachments/assets/d25034d9-c77f-43a9-8f14-0d167172b080)
+- [Scarlett Voice](https://github.com/user-attachments/assets/b12009ee-ec0d-45ce-a1ef-b3a52b9f8693)
+- [David Attenborough Voice](https://github.com/user-attachments/assets/81c4baad-117e-4db5-ac86-efc2b7fea921)
+
 ## Features
 
 - **TTS engines:** XTTSv2, Bark, Fairseq, VITS, Tacotron2, Tortoise, GlowTTS, YourTTS
 - **Voice cloning** from any audio file (1 to 5 minutes, noise is cleaned automatically)
 - **1,158 languages** ([full list](https://dl.fbaipublicfiles.com/mms/tts/all-tts-languages.html))
 - **OCR scanning** for image-based pages (PDF, JPG, BMP, PNG, TIFF)
+- **Text area** to convert a short text directly to audio
 - **SML tags** for pauses, breaks, and mid-text voice switching
 - **Custom models** (XTTSv2, VITS, Fairseq, Piper, others on request)
-- **Fine-tuned preset models** trained by the E2A team
+- **Fine-tuned preset models** trained by the E2A team. Contact the team if you need another one.
 
 ## Requirements
 
@@ -96,7 +109,10 @@ ebook2audiobook.cmd --share          # Windows
 python app.py --share                # any OS
 ```
 
+> [!IMPORTANT]
 > If you stop and restart the script, refresh the web interface to reconnect.
+
+To cancel a running conversion, click the **[X]** on the eBook upload component.
 
 ## Headless mode
 
@@ -116,7 +132,7 @@ ebook2audiobook.cmd --headless --ebook <path_to_ebook> --voice <path_to_voice> -
 
 - `--ebook`: Path to the eBook file
 - `--voice`: Path to voice cloning audio (optional)
-- `--language`: ISO-639-3 code (for example, `ita` for Italian, `eng` for English). ISO-639-1 two-letter codes also work. Defaults to `eng`.
+- `--language`: ISO-639-3 code (for example, `ita` for Italian, `eng` for English). ISO-639-1 two-letter codes also work. Optional. The default is `eng`, set in `lib/lang.py`.
 
 ### Custom model
 
@@ -125,6 +141,8 @@ Provide a `.zip` file with the required model files. For XTTSv2: `config.json`, 
 ```bash
 ./ebook2audiobook.command --headless --ebook <path> --language <lang> --custom_model <model.zip>
 ```
+
+On Windows, use `ebook2audiobook.cmd` with the same options.
 
 The `ref.wav` inside the zip is always used as the voice for conversion. See `lib/models.py` for required files per engine.
 
@@ -142,49 +160,116 @@ python app.py --help                # any OS
 ```
 usage: app.py [-h] [--session SESSION] [--share] [--headless] [--ebook EBOOK] [--ebooks_dir EBOOKS_DIR]
               [--language LANGUAGE] [--voice VOICE] [--voice_map VOICE_MAP] [--device {CPU,CUDA,MPS,ROCM,XPU,JETSON}]
-              [--tts_engine {XTTS,BARK,VITS,FAIRSEQ,TACOTRON,YOURTTS,...}]
+              [--tts_engine {XTTS,BARK,VITS,FAIRSEQ,TACOTRON,YOURTTS,xtts,bark,vits,fairseq,tacotron,yourtts}]
               [--custom_model CUSTOM_MODEL] [--fine_tuned FINE_TUNED] [--output_format OUTPUT_FORMAT]
               [--output_channel OUTPUT_CHANNEL] [--temperature TEMPERATURE] [--length_penalty LENGTH_PENALTY]
               [--num_beams NUM_BEAMS] [--repetition_penalty REPETITION_PENALTY] [--top_k TOP_K] [--top_p TOP_P]
               [--speed SPEED] [--enable_text_splitting] [--text_temp TEXT_TEMP] [--waveform_temp WAVEFORM_TEMP]
               [--output_dir OUTPUT_DIR] [--version]
 
-Convert eBooks to audiobooks using a text-to-speech model.
+Convert eBooks to Audiobooks using a Text-to-Speech model. You can either launch the Gradio interface or run the script in headless mode for direct conversion.
 
 options:
-  -h, --help                Show help and exit
-  --session SESSION         Resume a previous session (reuses custom models and voices)
-  --share                   Enable a public Gradio link (GUI mode only)
-  --headless                Run without the GUI
-  --ebook EBOOK             Path to a single eBook file
-  --ebooks_dir EBOOKS_DIR   Path to a directory of eBooks (cannot combine with --ebook)
-  --text TEXT                Raw text for conversion (cannot combine with --ebook or --ebooks_dir)
-  --language LANGUAGE        Language code (ISO-639-3). Default set in ./lib/lang.py
-  --translate ISO3           Translate the eBook before synthesis. Uses argostranslate.
-  --voice VOICE              Voice cloning audio file. Uses default voice if omitted.
-  --voice_map VOICE_MAP      JSON file mapping eBook paths to voice files (--ebooks_dir only)
-  --device DEVICE            Processor: CPU, CUDA, MPS, ROCM, XPU, or JETSON
-  --tts_engine ENGINE        TTS engine: XTTS, BARK, VITS, FAIRSEQ, TACOTRON, or YOURTTS
-  --custom_model PATH        Path to a custom model .zip
-  --fine_tuned PATH          Path to a fine-tuned model
-  --output_format FORMAT     Output audio format (default: m4b)
-  --output_channel CHANNEL   Mono or stereo (default: mono)
-  --temperature FLOAT        Model temperature (XTTSv2 only)
-  --length_penalty FLOAT     Autoregressive decoder length penalty (XTTSv2 only)
-  --num_beams INT            Beam search width (XTTSv2 only)
-  --repetition_penalty FLOAT Repetition penalty (XTTSv2 only)
-  --top_k INT                Top-k sampling (XTTSv2 only)
-  --top_p FLOAT              Top-p sampling (XTTSv2 only)
-  --speed FLOAT              Speech speed factor (XTTSv2 only)
-  --enable_text_splitting    Enable TTS text splitting (XTTSv2 only)
-  --text_temp FLOAT          Text temperature (Bark only)
-  --waveform_temp FLOAT      Waveform temperature (Bark only)
-  --output_dir PATH          Output directory
-  --abs_url URL              Audiobookshelf server URL
-  --abs_api_token TOKEN      Audiobookshelf API token
-  --abs_library ID           Audiobookshelf library ID
-  --enable_interlude         Add MusicGen music between chapters (settings in ./lib/conf_interlude.py)
-  --version                  Show version and exit
+  -h, --help            show this help message and exit
+  --session SESSION     Session to resume the conversion in case of interruption, crash,
+                            or reuse of custom models and custom cloning voices.
+
+**** The following option is for gradio/gui mode only:
+  --share               (Optional) Enable a public shareable Gradio link.
+
+**** The following options are for --headless mode only:
+  --headless            Run the script in headless mode
+  --ebook EBOOK         Path to the ebook file for conversion. Cannot be used when --ebooks_dir is present.
+  --ebooks_dir EBOOKS_DIR
+                        Relative or absolute path of the directory containing the files to convert.
+                            Cannot be used when --ebook is present.
+  --text TEXT           Raw text for conversion. Cannot be used when --ebook or --ebooks_dir is present.
+  --language LANGUAGE   Language of the e-book. Default language is set
+                            in ./lib/lang.py sed as default if not present. All compatible language codes are in ./lib/lang.py
+
+optional parameters:
+  --translate ISO3      (Optional) Translate ebook to a target language (ISO 639-3 code, e.g. eng, fra, deu) before TTS synthesis.
+                            Uses argostranslate. The target language becomes the effective TTS language for the run.
+                            A copy of the source ebook is made with the _<iso3> suffix so translated and non-translated
+                            outputs stay isolated (independent process folder, audio chunks, and final file).
+  --voice VOICE         (Optional) Path to the voice cloning file for TTS engine.
+                            Uses the default voice if not present.
+  --voice_map VOICE_MAP
+                        (Optional, --ebooks_dir only) Path to a JSON file mapping ebook path -> voice path.
+                            Each entry overrides --voice for that specific ebook. Missing/null entries fall back to --voice.
+                            Keys may be absolute paths or basenames. Example:
+                            {"book1.epub": "/voices/eng/adult/female/alice.wav", "/abs/path/book2.epub": null}
+  --device {CPU,CUDA,MPS,ROCM,XPU,JETSON}
+                        (Optional) Processor unit type for the conversion.
+                            Default is set in ./lib/conf.py if not present. Fall back to CPU if CUDA or MPS is not available.
+  --tts_engine {XTTS,BARK,VITS,FAIRSEQ,TACOTRON,YOURTTS,xtts,bark,vits,fairseq,tacotron,yourtts}
+                        (Optional) Preferred TTS engine (available are: ['XTTS', 'BARK', 'VITS', 'FAIRSEQ', 'TACOTRON', 'YOURTTS', 'xtts', 'bark', 'vits', 'fairseq', 'tacotron', 'yourtts'].
+                            Default depends on the selected language. The tts engine should be compatible with the chosen language
+  --custom_model CUSTOM_MODEL
+                        (Optional) Path to the custom model zip file cntaining mandatory model files.
+                            Please refer to ./lib/models.py
+  --fine_tuned FINE_TUNED
+                        (Optional) Fine tuned model path. Default is builtin model.
+  --output_format OUTPUT_FORMAT
+                        (Optional) Output audio format. Default is m4b set in ./lib/conf.py
+  --output_channel OUTPUT_CHANNEL
+                        (Optional) Output audio channel. Default is mono set in ./lib/conf.py
+  --temperature TEMPERATURE
+                        (xtts only, optional) Temperature for the model.
+                            Default to config.json model. Higher temperatures lead to more creative outputs.
+  --length_penalty LENGTH_PENALTY
+                        (xtts only, optional) A length penalty applied to the autoregressive decoder.
+                            Default to config.json model. Not applied to custom models.
+  --num_beams NUM_BEAMS
+                        (xtts only, optional) Controls how many alternative sequences the model explores. Must be equal or greater than length penalty.
+                            Default to config.json model.
+  --repetition_penalty REPETITION_PENALTY
+                        (xtts only, optional) A penalty that prevents the autoregressive decoder from repeating itself.
+                            Default to config.json model.
+  --top_k TOP_K         (xtts only, optional) Top-k sampling.
+                            Lower values mean more likely outputs and increased audio generation speed.
+                            Default to config.json model.
+  --top_p TOP_P         (xtts only, optional) Top-p sampling.
+                            Lower values mean more likely outputs and increased audio generation speed. Default to config.json model.
+  --speed SPEED         (xtts only, optional) Speed factor for the speech generation.
+                            Default to config.json model.
+  --enable_text_splitting
+                        (xtts only, optional) Enable TTS text splitting. This option is known to not be very efficient.
+                            Default to config.json model.
+  --text_temp TEXT_TEMP
+                        (bark only, optional) Text Temperature for the model.
+                            Default to config.json model.
+  --waveform_temp WAVEFORM_TEMP
+                        (bark only, optional) Waveform Temperature for the model.
+                            Default to config.json model.
+  --output_dir OUTPUT_DIR
+                        (Optional) Path to the output directory. Default is set in ./lib/conf.py
+  --abs_url ABS_URL     Audiobookshelf server URL (e.g. http://localhost:13378).
+  --abs_api_token ABS_API_TOKEN
+                        Audiobookshelf API token.
+  --abs_library ABS_LIBRARY
+                        Audiobookshelf library ID.
+  --enable_interlude    Add MusicGen music before the first chapter, between chapters, and at the end of the audiobook. Settings are in ./lib/conf_interlude.py
+  --version             Show the version of the script and exit
+
+Example usage:
+Windows:
+    Gradio/GUI:
+    ebook2audiobook.cmd
+    Headless mode:
+    ebook2audiobook.cmd --headless --ebook '/path/to/file' --language eng
+Linux/Mac:
+    Gradio/GUI:
+    ./ebook2audiobook.command
+    Headless mode:
+    ./ebook2audiobook.command --headless --ebook '/path/to/file' --language eng
+
+SML tags available:
+	[break] — silence (random range **0.3–0.6 sec.**)
+	[pause] — silence (random range **1.0–1.6 sec.**)
+	[pause:N] — fixed pause (**N sec.**)
+	[voice:/path/to/voice/file]...[/voice] — switch voice from default or selected voice from GUI/CLI
+
 ```
 
 </details>
@@ -195,7 +280,7 @@ Control pauses and voice switching inline in your text:
 
 - `[break]`: silence (0.3 to 0.6 seconds, random)
 - `[pause]`: silence (1.0 to 1.6 seconds, random)
-- `[pause:N]`: fixed pause of N seconds
+- `[pause:N]`: fixed pause of N seconds, such as `[pause:3]`
 - `[voice:/path/to/file]...[/voice]`: switch voice for the enclosed text
 
 See [E2A-SML](https://github.com/DrewThomasson/E2A-SML) for automatic SML tag insertion.
@@ -217,6 +302,8 @@ ebook2audiobook.cmd --script_mode build_docker
 # Podman Compose
 ./ebook2audiobook.command --script_mode build_docker --docker_mode podman
 ```
+
+On Windows, use `ebook2audiobook.cmd` with the same `--docker_mode` options.
 
 ### Run
 
@@ -242,13 +329,15 @@ docker run -v ... --rm -it -p 7860:7860 athomasson2/ebook2audiobook:cpu
 docker run -v ... --gpus all --rm -it -p 7860:7860 athomasson2/ebook2audiobook:cu128
 ```
 
-Replace `cu128` with your CUDA version tag (cu118, cu122, cu124, cu126).
+Replace `cu128` with the tag for your CUDA version, such as `cu118`, `cu122`, `cu124`, or `cu126`.
 
 **ROCm (GUI):**
 
 ```bash
 docker run -v ... --device=/dev/kfd --device=/dev/dri --rm -it -p 7860:7860 athomasson2/ebook2audiobook:rocm6.4
 ```
+
+ROCm tags include `rocm6.0`, `rocm6.1`, and `rocm6.4`.
 
 **XPU (GUI):**
 
@@ -261,6 +350,8 @@ docker run -v ... --device=/dev/dri --rm -it -p 7860:7860 athomasson2/ebook2audi
 ```bash
 docker run -v ... --runtime nvidia --rm -it -p 7860:7860 athomasson2/ebook2audiobook:jetson60
 ```
+
+Jetson tags include `jetson51`, `jetson60`, and `jetson61`.
 
 For headless mode, add `--headless --ebook "/app/ebooks/myfile.pdf"` and any other flags after the image name.
 
@@ -283,7 +374,11 @@ DEVICE_TAG=cu128 docker compose --profile gpu run --rm ebook2audiobook --headles
 **Podman Compose:**
 
 ```bash
+# GUI
 DEVICE_TAG=cu128 podman-compose -f podman-compose.yml --profile gpu up
+
+# Headless
+DEVICE_TAG=cu128 podman-compose -f podman-compose.yml --profile gpu run --rm ebook2audiobook-gpu --headless --ebook "/app/ebooks/myfile.pdf" --voice /app/voices/eng/adult/female/some_voice.wav
 ```
 
 MPS is not available in Docker. Use CPU instead.
@@ -298,7 +393,7 @@ MPS is not available in Docker. Use CPU instead.
 
 Upload any audio file in a supported format. 1 to 5 minutes of audio is ideal. E2A cleans background noise automatically.
 
-The built-in voice list is mostly English. Contact the team to add voices in other languages.
+The built-in voice list is mostly English. Contact the team to add voices in other languages. The team adds them after a review.
 
 ## Fine-tuned models
 
@@ -318,7 +413,7 @@ XTTSv2 custom models require a reference audio clip (`ref.wav`) in the zip.
 
 ## Customization
 
-Edit `lib/conf.py` to change default settings. Back up your modified `conf.py` before updating E2A, then restore it after the update. The same applies to `models.py`.
+Edit `lib/conf.py` to change default settings. Keep a copy of the original file first. Before each E2A update, back up your modified `conf.py` and put the original back. Do the same for `models.py`.
 
 To submit a custom model as an official preset, contact the team.
 
@@ -334,36 +429,68 @@ git checkout tags/v25.7.7
 
 **GPU not detected.** See the [GPU Issues wiki page](https://github.com/DrewThomasson/ebook2audiobook/wiki/GPU-ISSUES).
 
-**CPU is slow.** GPU conversion runs at near real-time speed. CPU is significantly slower, especially with modern TTS engines. See [this discussion](https://github.com/DrewThomasson/ebook2audiobook/discussions/19#discussioncomment-10879846) for alternatives.
+**CPU is slow.** GPU conversion runs at near real-time speed. CPU is significantly slower, especially with modern TTS engines. A server CPU with SMP does better. [This discussion](https://github.com/DrewThomasson/ebook2audiobook/discussions/19#discussioncomment-10879846) covers an option that is much faster on CPU. It has Siri-quality voices and no zero-shot voice cloning.
 
 **Dependency issues.** Use the Docker image. It is self-contained. Add `--help` to the Docker run command for options.
 
 **Truncated audio.** [Open an issue](https://github.com/DrewThomasson/ebook2audiobook/issues). The team needs user input to improve sentence splitting for different languages.
 
+> [!IMPORTANT]
 > Before opening an issue, search the [open and closed issues](https://github.com/DrewThomasson/ebook2audiobook/issues?q=is%3Aissue) to check if your problem is already reported.
 
+> [!NOTE]
 > EPUB files have no standard structure for chapters and paragraphs. Remove any text you do not want converted before running the tool.
 
 ## Roadmap
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for planned features, TTS engine support, and platform compatibility status.
+See [the roadmap](after-ebook2audiobook-roadmap.md) for planned features, TTS engine support, and platform compatibility status.
 
 ## Contributing
+
+All features are open to public contributions. The team also needs speakers of the supported languages to help improve the models.
 
 ### Code style
 
 - No blank lines between code (only between functions and classes)
-- Single quotes for all keys except `dict()` and JSON
+- Single quotes for all keys except `dict()` and JSON. Always use single quotes in `dict['key']`.
 - 4-space indentation, no tabs
 - Type annotations on all function arguments and return values
-- No space between the argument and its type annotation
+- No space between the argument and its type annotation, or around `->`
 
 ```python
+import json
+from typing import Optional
+
 def get_user(user_id:int, users:list[dict])->Optional[dict]:
     for user in users:
         if user['id'] == user_id:
             return user
     return None
+
+def summarize(user:dict)->str:
+    return f"User {user['name']} is {'active' if user['is_active'] else 'inactive'}."
+
+def to_json(user:dict)->str:
+    return json.dumps({"id": user['id'], "name": user['name'], "email": user['email']})
+
+users:list = [
+    dict(id=1, name="alice", email="alice@example.com", role="admin", is_active=True),
+    dict(id=2, name="bob", email="bob@example.com", role="editor", is_active=False),
+    dict(id=3, name="carol", email="carol@example.com", role="viewer", is_active=True),
+]
+config = {
+    "max_users": 100,
+    "default_role": "viewer",
+    "allow_signup": True,
+}
+roles = ['admin', 'editor', 'viewer']
+found = get_user(1, users)
+if found:
+    print(summarize(found))
+    print(found['email'])
+    print(to_json(found))
+if config['default_role'] in roles:
+    print(config['default_role'])
 ```
 
 ### Hardware donations
