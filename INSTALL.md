@@ -115,11 +115,12 @@ For claude.ai, see [Upload to claude.ai](#upload-to-claudeai).
 Releases after v1.2.0 include `red-pen-skill.zip`, which holds the complete skill.
 
 1. Download `red-pen-skill.zip` from the [latest release](https://github.com/TheFynx/red-pen/releases/latest).
-2. Go to [claude.ai/plugins](https://claude.ai/plugins).
-3. Click **Add**, then **Upload plugin**, and choose the zip.
-4. If your menu has no **Upload plugin**, go to **Customize** > **Skills**. Click **+**, then **Create skill**, then **Upload a skill**.
+2. Open [your skills](https://claude.ai/customize/skills/yours) on claude.ai.
+3. Click **Add**, then **Upload skill**, and choose the zip.
+4. If the page shows an **Upload** button, click it.
+5. Check that the skill is turned on.
 
-To update, upload the zip from the newer release. If you then see two red-pen entries, remove the older one.
+To update, delete the old red-pen skill, then upload the zip from the newer release. If the menu is different, see [Create custom skills](https://claude.com/docs/skills/how-to).
 
 To build the zip from a clone instead:
 
