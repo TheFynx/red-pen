@@ -108,7 +108,26 @@ Any agent that reads repository files can follow the skill without a loader.
 2. Add one line to `AGENTS.md` or the instructions file: "For documentation work, read `tools/red-pen/SKILL.md` first, then follow it."
 3. The agent loads the reference files when `SKILL.md` points at them.
 
-For claude.ai on the web: upload the skill with its `references/` folder in account settings. You can also paste the `SKILL.md` body into project knowledge, but then the reference files are missing.
+For claude.ai, see [Upload to claude.ai](#upload-to-claudeai).
+
+## Upload to claude.ai
+
+Releases after v1.2.0 include `red-pen-skill.zip`, which holds the complete skill.
+
+1. Download `red-pen-skill.zip` from the [latest release](https://github.com/TheFynx/red-pen/releases/latest).
+2. Go to [claude.ai/plugins](https://claude.ai/plugins).
+3. Click **Add**, then **Upload plugin**, and choose the zip.
+4. If your menu has no **Upload plugin**, go to **Customize** > **Skills**. Click **+**, then **Create skill**, then **Upload a skill**.
+
+To update, upload the zip from the newer release. If you then see two red-pen entries, remove the older one.
+
+To build the zip from a clone instead:
+
+```bash
+git archive --format=zip --prefix=red-pen/ -o red-pen-skill.zip HEAD SKILL.md LICENSE references
+```
+
+You can also paste the `SKILL.md` body into project knowledge, but then the reference files are missing.
 
 ## Platform connectors
 
@@ -130,7 +149,7 @@ Exit 1 means the linter found violations to review. Word-swap suggestions print 
 
 ## Verify a release
 
-Release archives come with a signed `checksums.txt`. This checks the signature:
+Release files come with a signed `checksums.txt`. This checks the signature:
 
 ```bash
 cosign verify-blob checksums.txt \
