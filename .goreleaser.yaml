@@ -46,6 +46,7 @@ checksum:
 # rebuilding it. The workflows install syft.
 sboms:
   - artifacts: archive
+    ids: [linter]
 
 # checksums.txt ships in the release it protects, so this signature is what
 # proves authenticity. To verify it, see "Verify a release" in INSTALL.md.
@@ -87,7 +88,8 @@ changelog:
       order: 9999
 
 archives:
-  - name_template: >-
+  - id: linter
+    name_template: >-
       {{- .ProjectName }}_
       {{- title .Os }}_
       {{- if eq .Arch "amd64" }}x86_64
@@ -97,6 +99,17 @@ archives:
     format_overrides:
       - goos: windows
         formats: ["zip"]
+
+  # The skill itself, in the layout that a claude.ai upload needs.
+  - id: skill
+    meta: true
+    name_template: "red-pen-skill"
+    formats: ["zip"]
+    wrap_in_directory: red-pen
+    files:
+      - SKILL.md
+      - LICENSE
+      - references/*.md
 
 release:
   name_template: "v{{ .Version }}"

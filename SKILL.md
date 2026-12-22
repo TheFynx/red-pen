@@ -1,6 +1,5 @@
 ---
 name: red-pen
-argument-hint: "[docs | comments | file or link] [--fix]"
 description: Write chat replies, emails, Slack messages, technical documentation, and code comments in plain, direct language. Use for every chat reply, and when writing or editing emails, Slack messages, READMEs, how-to guides, reference docs, runbooks, changelogs, code comments, PR descriptions, commit messages, tickets (stories, bugs, tasks, spikes, epics), or personal profile READMEs and bios, or when the user asks to rewrite something for a broader or non-technical audience, or runs /red-pen. Not for marketing copy, blog posts, or fiction.
 ---
 

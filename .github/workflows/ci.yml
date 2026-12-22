@@ -98,6 +98,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check that the skill zip holds every skill file
+        run: |
+          diff <(git ls-files SKILL.md LICENSE references | sed 's|^|red-pen/|' | sort) \
+            <(unzip -Z1 dist/red-pen-skill.zip | grep -v '/$' | sort)
+
+      # Anthropic's skill validator rejects any other field.
+      - name: Check the skill frontmatter fields
+        run: |
+          fields=$(unzip -p dist/red-pen-skill.zip red-pen/SKILL.md | awk '/^---$/ {n++; next} n == 1' | grep -oE '^[A-Za-z_-]+:')
+          echo "$fields"
+          ! grep -vxE '(name|description|license|allowed-tools|metadata|compatibility):' <<< "$fields"
+
   # The repo eats its own food: this repo's linter reports on its Markdown docs.
   # Hits do not block. The same check runs in the pre-commit hook.
   docs-lint:
